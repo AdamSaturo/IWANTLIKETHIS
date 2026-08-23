@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I WANT THIS | Creative Video, Motion & AI Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800;900&family=Heebo:wght@400;600;800;900&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#ffe600',
+                            purple: '#a855f7',
+                            purpleDark: '#7e22ce',
+                            green: '#00ff66',
+                            dark: '#08090d',
+                            card: '#0f1118',
+                            border: '#1e2233'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'Rubik', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    boxShadow: {
+                        'ref-yellow': '4px 4px 0px #ffe600',
+                        'ref-purple': '4px 4px 0px #a855f7',
+                        'ref-green': '4px 4px 0px #00ff66',
+                        'ref-black': '4px 4px 0px #000000',
+                        'ref-lg-yellow': '6px 6px 0px #ffe600',
+                        'ref-lg-purple': '6px 6px 0px #a855f7',
+                        'ref-lg-green': '6px 6px 0px #00ff66'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #08090d;
+            color: #ffffff;
+            font-family: 'Heebo', sans-serif;
+            overflow-x: hidden;
+        }
+        .bg-grid-cyber {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        
+        /* Balanced Brutalist Buttons */
+        .btn-reference-purple {
+            background-color: #a855f7;
+            color: #ffffff;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #ffe600;
+            transition: all 0.15s ease-in-out;
+        }
+        .btn-reference-purple:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #ffe600;
+        }
+        .btn-reference-purple:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #ffe600;
+        }
+
+        .btn-reference-yellow {
+            background-color: #ffe600;
+            color: #000000;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #a855f7;
+            transition: all 0.15s ease-in-out;
+        }
+        .btn-reference-yellow:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #a855f7;
+        }
+        .btn-reference-yellow:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #a855f7;
+        }
+
+        .btn-reference-green {
+            background-color: #00ff66;
+            color: #000000;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #a855f7;
+            transition: all 0.15s ease-in-out;
+        }
+        .btn-reference-green:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #a855f7;
+        }
+        .btn-reference-green:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px #a855f7;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #08090d;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #a855f7;
+        }
+        @keyframes tickerLoop {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerLoop 28s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brand-yellow selection:text-black bg-grid-cyber">
+
+    <!-- Top Studio Ticker -->
+    <div class="w-full bg-black border-b-2 border-black py-2 overflow-hidden font-mono text-xs font-bold text-gray-200">
+        <div class="ticker-track" id="ticker-content">
+            <!-- Populated via JS -->
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-[#0c0e17]/90 backdrop-blur-md border-b-2 border-black px-4 lg:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            
+            <!-- Brand Logo (Balanced Purple & Yellow Box with Arrow) -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-brand-purple border-[3px] border-black shadow-ref-yellow flex items-center justify-center text-brand-yellow transition-transform hover:-translate-y-0.5">
+                    <i data-lucide="arrow-up-right" class="w-6 h-6 stroke-[3.5] text-brand-yellow"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-none font-mono">
+                        <span id="logo-title-prefix" class="text-white">I WANT</span> 
+                        <span id="logo-title-suffix" class="text-black bg-brand-yellow px-1.5 py-0.5 border-2 border-black shadow-[2px_2px_0px_#00ff66] ml-1">THIS</span>
+                    </h1>
+                    <p class="text-[10px] text-gray-400 font-mono tracking-widest mt-1">ADAM DREISSINGER • STUDIO</p>
+                </div>
+            </div>
+
+            <!-- Navbar Actions -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Language Switcher -->
+                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3.5 py-2 bg-black border-2 border-black text-xs font-mono font-bold text-brand-green shadow-[3px_3px_0px_#a855f7] hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-green"></i>
+                    <span id="lang-btn-text">עברית (HE)</span>
+                </button>
+
+                <!-- Add Project Button -->
+                <button onclick="openAddVideoModal()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 bg-black hover:bg-gray-900 border-2 border-black text-xs font-mono font-bold text-brand-yellow shadow-[3px_3px_0px_#00ff66] transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-brand-yellow"></i>
+                    <span id="nav-add-btn">Add Project</span>
+                </button>
+
+                <!-- Selected Styles Drawer Trigger -->
+                <button onclick="toggleDrawer()" class="btn-reference-purple relative flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-mono font-black tracking-wide">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-brand-yellow"></i>
+                    <span id="nav-brief-btn">Selected Styles</span>
+                    <span id="brief-count-badge" class="hidden w-5 h-5 bg-brand-yellow text-black text-xs font-black items-center justify-center border-2 border-black ml-1">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 lg:px-8 py-10 w-full">
+        
+        <!-- Hero Section -->
+        <section class="text-center max-w-3xl mx-auto mb-10 pt-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-black border-2 border-black text-xs text-brand-green mb-5 shadow-ref-purple font-mono font-bold">
+                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                <span id="hero-tag">Pick the video styles you want. Get a precise quote.</span>
+            </div>
+
+            <h2 class="text-3xl md:text-5xl font-black mb-5 leading-tight tracking-tight">
+                <span id="hero-headline-1">Love a specific style?</span> <br>
+                <span id="hero-headline-2">Just click</span> 
+                <span id="hero-headline-3" class="btn-reference-purple px-3 py-1 inline-block transform -rotate-1 text-2xl md:text-4xl shadow-ref-green">"I WANT THIS"</span>
+            </h2>
+
+            <p id="hero-subtext" class="text-gray-300 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-sans">
+                Explore commercial performance suites, viral TikTok hooks, cinematic narrative cuts, 3D simulations, and AI concept models. Click <strong>"🎯 I WANT THIS!"</strong> on any project to build your custom production brief.
+            </p>
+        </section>
+
+        <!-- Category Navigation Tabs -->
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-10 custom-scrollbar">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-brand-yellow text-black border-2 border-black shadow-ref-purple flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span data-cat-label="all">All Works (18)</span>
+            </button>
+            <button onclick="filterCategory('suites')" data-cat="suites" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="layers" class="w-4 h-4 text-brand-purple"></i>
+                <span data-cat-label="suites">Campaign Suites & Multi-Hooks</span>
+            </button>
+            <button onclick="filterCategory('social')" data-cat="social" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="smartphone" class="w-4 h-4 text-brand-yellow"></i>
+                <span data-cat-label="social">Social Media, UGC & Interviews</span>
+            </button>
+            <button onclick="filterCategory('ai')" data-cat="ai" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="sparkles" class="w-4 h-4 text-brand-green"></i>
+                <span data-cat-label="ai">AI Concepts & Simulations</span>
+            </button>
+            <button onclick="filterCategory('motion')" data-cat="motion" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="activity" class="w-4 h-4 text-brand-yellow"></i>
+                <span data-cat-label="motion">Motion & Kinetic Design</span>
+            </button>
+            <button onclick="filterCategory('cinema')" data-cat="cinema" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
+                <i data-lucide="film" class="w-4 h-4 text-brand-purple"></i>
+                <span data-cat-label="cinema">Cinematic & Narrative Films</span>
+            </button>
+        </div>
+
+        <!-- Portfolio Grid Container -->
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-black bg-black py-8 px-4 mt-16 font-mono">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div>
+                © 2026 <span class="text-brand-yellow font-bold">I WANT THIS</span> • Adam Dreissinger Creative Studio
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="mailto:adamdreissinger1245@gmail.com" class="hover:text-brand-yellow transition-colors">adamdreissinger1245@gmail.com</a>
+                <a href="tel:+972522377346" class="hover:text-brand-yellow transition-colors">+972 52-237-7346</a>
+                <a href="https://www.linkedin.com/in/adam-dreissinger/" target="_blank" rel="noopener noreferrer" class="text-brand-purple hover:underline">LinkedIn ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Preview Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-[#0f1118] border-[3px] border-black shadow-ref-lg-yellow max-w-3xl w-full p-6 relative overflow-hidden">
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-black border-2 border-brand-yellow flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-black transition-all z-20">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Add Video Modal -->
+    <div id="add-video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-[#0f1118] border-[3px] border-black shadow-ref-lg-purple max-w-lg w-full p-6 relative overflow-hidden">
+            <button onclick="closeAddVideoModal()" class="absolute top-4 right-4 w-8 h-8 bg-black border-2 border-brand-yellow flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-black">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            
+            <div class="flex items-center gap-2 mb-4">
+                <div class="p-2 bg-brand-purple border-2 border-black text-white font-black shadow-[2px_2px_0px_#ffe600]">
+                    <i data-lucide="upload" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white font-mono" id="modal-add-title">Add New Project to Gallery</h3>
+                    <p class="text-xs text-gray-400 font-mono" id="modal-add-desc">Enter YouTube link or MP4 URL for cataloging</p>
+                </div>
+            </div>
+
+            <form id="add-video-form" onsubmit="handleAddNewVideo(event)" class="space-y-3.5 font-mono">
+                <div>
+                    <label class="text-xs text-gray-300 block mb-1" id="form-label-title">Project Title *</label>
+                    <input type="text" id="new-video-title" required placeholder="e.g. Brand Performance Commercial" class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-gray-300 block mb-1" id="form-label-cat">Category *</label>
+                        <select id="new-video-category" required class="w-full bg-black border-2 border-gray-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                            <option value="suites">Campaign Suites & Multi-Hooks</option>
+                            <option value="social">Social Media, UGC & Interviews</option>
+                            <option value="ai">AI Concepts & Simulations</option>
+                            <option value="motion">Motion & Kinetic Design</option>
+                            <option value="cinema">Cinematic & Narrative Films</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-300 block mb-1" id="form-label-badge">Badge</label>
+                        <input type="text" id="new-video-badge" placeholder="e.g. Meta Ads • DTC" class="w-full bg-black border-2 border-gray-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-300 block mb-1" id="form-label-url">YouTube Embed or Video URL *</label>
+                    <input type="url" id="new-video-url" required placeholder="https://www.youtube.com/embed/... or https://..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-300 block mb-1" id="form-label-desc">Description</label>
+                    <textarea id="new-video-description" rows="2" placeholder="Describe the creative approach and production tools..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow resize-none"></textarea>
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-300 block mb-1" id="form-label-skills">Skills & Specs (comma-separated)</label>
+                    <input type="text" id="new-video-tags" placeholder="e.g. Meta Ads, Motion Design, Sound Design" class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+
+                <div class="pt-3 flex gap-2">
+                    <button type="submit" class="btn-reference-purple flex-1 py-2.5 text-sm font-black" id="form-submit-btn">
+                        Publish to Gallery
+                    </button>
+                    <button type="button" onclick="closeAddVideoModal()" class="px-4 py-2.5 bg-black border-2 border-gray-700 text-gray-300 text-xs font-bold" id="form-cancel-btn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Brief Drawer -->
+    <div id="brief-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-[#0c0e17] border-l-[3px] border-black shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col font-mono">
+        <div class="p-5 bg-black border-b-2 border-black flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-brand-purple border-2 border-black flex items-center justify-center text-brand-yellow font-black shadow-[2px_2px_0px_#ffe600]">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-base text-white" id="drawer-title">Selected Styles & Project Brief</h3>
+                    <p class="text-xs text-gray-400" id="drawer-subtitle">Styles you've tagged for your project</p>
+                </div>
+            </div>
+            <button onclick="toggleDrawer()" class="p-2 hover:bg-gray-800 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="flex-grow overflow-y-auto p-5 space-y-6 custom-scrollbar">
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <label class="text-xs font-bold text-brand-yellow uppercase tracking-wider" id="drawer-selected-label">Selected Styles (<span id="selected-count">0</span>)</label>
+                    <button onclick="clearSelected()" class="text-[11px] text-red-400 hover:underline" id="drawer-clear-btn">Clear All</button>
+                </div>
+                <div id="selected-items-list" class="space-y-2.5"></div>
+            </div>
+
+            <div class="space-y-4 pt-4 border-t-2 border-gray-800">
+                <label class="text-xs font-bold text-brand-purple uppercase tracking-wider block" id="drawer-form-heading">Project Specs & Contact</label>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1" id="drawer-label-name">Full Name / Brand *</label>
+                    <input type="text" id="client-name" placeholder="e.g. Maya Cohen / Brand X" class="w-full bg-black border-2 border-gray-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1" id="drawer-label-phone">Phone / WhatsApp *</label>
+                    <input type="tel" id="client-phone" placeholder="050-0000000 / +972..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1" id="drawer-label-format">Format & Deliverable</label>
+                        <select id="project-format" class="w-full bg-black border-2 border-gray-700 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                            <option value="Multi-Hook Campaign Pack (Master + 5-10 Variations)">Multi-Hook Campaign Pack</option>
+                            <option value="Reels / TikTok (9:16 Vertical)">Reels / TikTok (9:16)</option>
+                            <option value="YouTube / Brand Film (16:9 Landscape)">YouTube / Brand Film (16:9)</option>
+                            <option value="AI Concept Simulation / 3D">AI Concept / 3D Simulation</option>
+                            <option value="Full Narrative / Short Film">Full Narrative / Short Film</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1" id="drawer-label-urgency">Timeline & Delivery</label>
+                        <select id="project-deadline" class="w-full bg-black border-2 border-gray-700 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                            <option value="Standard (1-2 weeks)">Standard (1-2 weeks)</option>
+                            <option value="Rush (48-72 hours)">Rush (48-72 hours)</option>
+                            <option value="Flexible / Future production">Flexible / Future production</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1" id="drawer-label-notes">Additional Notes / Footage Links</label>
+                    <textarea id="client-notes" rows="3" placeholder="Tell us about the project goals, raw footage, target audience, sound..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-yellow resize-none"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 bg-black border-t-2 border-black space-y-2.5">
+            <button onclick="sendViaWhatsApp()" class="btn-reference-yellow w-full py-3 text-sm font-black flex items-center justify-center gap-2" id="drawer-send-btn">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Send Brief via WhatsApp</span>
+            </button>
+            <button onclick="copyBriefText()" class="w-full py-2.5 bg-black hover:bg-gray-900 text-gray-300 text-xs font-bold flex items-center justify-center gap-2 transition-all border-2 border-gray-700" id="drawer-copy-btn">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                <span id="copy-btn-text">Copy Brief Summary to Clipboard</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-black border-2 border-brand-yellow px-5 py-3 text-brand-yellow text-xs font-mono font-bold shadow-ref-purple transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-brand-yellow"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        const STORAGE_KEY = 'iwantthis_github_ready_v18';
+        let currentLang = 'en';
+
+        const i18n = {
+            en: {
+                logoPrefix: "I WANT",
+                logoSuffix: "THIS",
+                langBtn: "עברית (HE)",
+                navAdd: "Add Project",
+                navBrief: "Selected Styles",
+                heroTag: "Pick the video styles you want. Get a precise quote.",
+                heroH1: "Love a specific style?",
+                heroH2: "Just click",
+                heroH3: '"I WANT THIS"',
+                heroSub: "Explore commercial performance suites, viral TikTok hooks, cinematic narrative cuts, 3D simulations, and AI concept models. Click \"🎯 I WANT THIS!\" on any project to build your custom production brief.",
+                catAll: "All Works (18)",
+                catSuites: "Campaign Suites & Multi-Hooks",
+                catSocial: "Social Media, UGC & Interviews",
+                catAi: "AI Concepts & Simulations",
+                catMotion: "Motion & Kinetic Design",
+                catCinema: "Cinematic & Narrative Films",
+                badgeWantThis: "Selected Styles",
+                badgeSelected: "✓ Selected in Brief",
+                drawerTitle: "Selected Styles & Project Brief",
+                drawerSubtitle: "Styles you've tagged for your project",
+                drawerSelectedLabel: "Selected Styles",
+                drawerClear: "Clear All",
+                drawerFormHeading: "Project Specs & Contact",
+                drawerName: "Full Name / Brand *",
+                drawerPhone: "Phone / WhatsApp *",
+                drawerFormat: "Format & Deliverable",
+                drawerUrgency: "Timeline & Delivery",
+                drawerNotes: "Additional Notes / Footage Links",
+                drawerSend: "Send Brief via WhatsApp",
+                drawerCopy: "Copy Brief Summary to Clipboard",
+                copiedToast: "Brief summary copied to clipboard! ✓",
+                emptyBrief: "No styles selected yet. Click \"🎯 I WANT THIS!\" on any project card.",
+                modalAddTitle: "Add New Project to Gallery",
+                modalAddDesc: "Enter YouTube link or MP4 URL for cataloging",
+                formSubmit: "Publish to Gallery",
+                formCancel: "Cancel",
+                ticker: [
+                    "🚀 HIGH-PERFORMANCE VIDEO EDITING & MOTION DESIGN",
+                    "🎯 A/B TESTED MULTI-HOOK COMMERCIAL SUITES FOR META & TIKTOK",
+                    "🤖 NEXT-GEN AI VIDEO & SPATIAL SIMULATION",
+                    "🎬 INTERNATIONAL FILM FESTIVAL SELECTIONS & NARRATIVE CINEMA",
+                    "⚡ RETENTION-DRIVEN SOCIAL REELS & UGC EDITING"
+                ]
+            },
+            he: {
+                logoPrefix: "כזה אני",
+                logoSuffix: "רוצה",
+                langBtn: "English (EN)",
+                navAdd: "הוספת סרטון",
+                navBrief: "הסגנונות שנבחרו",
+                heroTag: "בוחרים את הסגנונות שאהבתם ומקבלים הצעת מחיר ואפיון מדויק",
+                heroH1: "ראיתם סגנון שאהבתם?",
+                heroH2: "פשוט לוחצים",
+                heroH3: '״כזה אני רוצה״',
+                heroSub: "כל העבודות מחולקות לפי קטגוריות פשוטות וברורות: חבילות קמפיינים מרובות פתיחים (Hooks), סרטוני סושיאל ו-UGC ויראליים, אנימציה ו-Motion, הדמיות AI וסרטים עלילתיים. לחצו על ״🎯 כזה אני רוצה!״ בכל סרטון כדי לצרף אותו לבריף שלכם.",
+                catAll: "כל העבודות (18)",
+                catSuites: "חבילות קמפיינים ו-Multi-Hooks",
+                catSocial: "סושיאל, UGC וראיונות",
+                catAi: "הדמיות AI ועולמות קונספט",
+                catMotion: "אנימציה ו-Motion Design",
+                catCinema: "סרטים עלילתיים וקולנוע",
+                badgeWantThis: "הסגנונות שנבחרו",
+                badgeSelected: "✓ נבחר לבריף (לחץ להסרה)",
+                drawerTitle: "אפיון הבריף לפרויקט",
+                drawerSubtitle: "הסגנונות שבחרתם עבור הסרטון שלכם",
+                drawerSelectedLabel: "סגנונות שנבחרו",
+                drawerClear: "נקה הכל",
+                drawerFormHeading: "פרטי הפרויקט ויצירת קשר",
+                drawerName: "שם מלא / מותג *",
+                drawerPhone: "טלפון / וואטסאפ *",
+                drawerFormat: "פורמט ויעד הסרטון",
+                drawerUrgency: "דחיפות וזמני אספקה",
+                drawerNotes: "דגשים נוספים או קישור לחומרי גלם",
+                drawerSend: "שליחת בריף מהיר בוואטסאפ",
+                drawerCopy: "העתקת סיכום הבריף ללוח",
+                copiedToast: "סיכום הבריף הועתק ללוח בהצלחה! ✓",
+                emptyBrief: "טרם נבחרו סגנונות. לחצו על \"🎯 כזה אני רוצה!\" בכל כרטיס כדי לצרף אותו.",
+                modalAddTitle: "הוספת סרטון חדש לגלריה",
+                modalAddDesc: "הזנת קישור יוטיוב או וידאו ישיר לקטלוג מהיר",
+                formSubmit: "שמור והצג בגלריה",
+                formCancel: "ביטול",
+                ticker: [
+                    "🚀 עריכת וידאו מקצועית, מושן דיזיין וסטוריטלינג קולנועי",
+                    "🎯 חבילות פרסום Multi-Hook עם בדיקות A/B ל-Meta ו-TikTok",
+                    "🤖 הדמיות וידאו ויצירת עולמות באמצעות כלי AI מתקדמים",
+                    "🎬 סרטים עלילתיים ובימוי שנבחרו לפסטיבלי קולנוע בינלאומיים",
+                    "⚡ עריכת רילס ו-UGC מבוססת שימור צופים ואנרגיה גבוהה"
+                ]
+            }
+        };
+
+        const initialPortfolioData = [
+            // 1. Particle Video
+            {
+                id: 'particle-ad',
+                category: 'social',
+                badge: 'DTC E-Commerce • Meta & TikTok',
+                title: {
+                    en: 'Particle – Face Cream UGC + AI Performance Commercial',
+                    he: 'Particle – פרסומת ביצועים ו-UGC משולבת AI לטיפוח פנים'
+                },
+                categoryLabel: {
+                    en: 'Social Media, UGC & Interviews',
+                    he: 'סושיאל, UGC וראיונות'
+                },
+                description: {
+                    en: '60-second high-conversion UGC + AI performance commercial blending authentic creator clips with photorealistic AI-generated product shots and an attention-locking hook.',
+                    he: 'פרסומת מכירתית קצבית של 60 שניות המשלבת יוצרי תוכן אותנטיים, הדמיות מוצר בריאליזם גבוה ב-AI ועצירת גלילה מהירה.'
+                },
+                usedSkills: ['UGC Video Editing', 'AI Product Shots', 'High-Converting Copy & Pacing', 'Sound Design'],
+                turnaround: '3-5 business days',
+                clips: [
+                    { title: 'Particle 60s Performance Master', embedUrl: 'https://www.youtube.com/embed/AVl3LHgUF-U', videoId: 'AVl3LHgUF-U' }
+                ]
+            },
+
+            // 2. ARYA Videos from multi hook suite #2
+            {
+                id: 'arya-project-2',
+                category: 'suites',
+                badge: 'Multi-Hook Suite #2 • High Scale',
+                title: {
+                    en: 'Arya Project #2 – Scale Pack (5 Extended Hook Variations)',
+                    he: 'Arya פרויקט #2 – חבילת הרחבה (5 פתיחים נוספים לקמפיין)'
+                },
+                categoryLabel: {
+                    en: 'Campaign Suites & Multi-Hooks',
+                    he: 'חבילות קמפיינים ו-Multi-Hooks'
+                },
+                description: {
+                    en: 'Secondary campaign suite engineered for audience scaling. 5 distinct creative angles designed to prevent ad fatigue and lower customer acquisition costs.',
+                    he: 'חבילת קריאייטיב משלימה שנועדה למניעת שחיקת מודעות והורדת עלות הרכישה באמצעות זוויות תוכן חדשות.'
+                },
+                usedSkills: ['Creative Scaling', 'A/B Hook Variations', 'High CTR Editing', 'Sound Design', 'Motion Graphics'],
+                turnaround: '4-6 business days',
+                clips: [
+                    { title: 'Hook 6 (Curiosity Angle)', embedUrl: 'https://www.youtube.com/embed/8kdog2CwyWg', videoId: '8kdog2CwyWg' },
+                    { title: 'Hook 7 (Dynamic Comparison)', embedUrl: 'https://www.youtube.com/embed/ffrWJlcepac', videoId: 'ffrWJlcepac' },
+                    { title: 'Hook 8 (Creator Reaction)', embedUrl: 'https://www.youtube.com/embed/VxSWBsK7erQ', videoId: 'VxSWBsK7erQ' },
+                    { title: 'Hook 9 (Direct Benefit)', embedUrl: 'https://www.youtube.com/embed/dhXY3lCT8wQ', videoId: 'dhXY3lCT8wQ' },
+                    { title: 'Hook 10 (Fast Paced Summary)', embedUrl: 'https://www.youtube.com/embed/xTgQoF3avy0', videoId: 'xTgQoF3avy0' }
+                ]
+            },
+
+            // 3. ARYA Videos from multi hook suite #1
+            {
+                id: 'arya-project-1',
+                category: 'suites',
+                badge: 'Multi-Hook Suite • Meta & TikTok',
+                title: {
+                    en: 'Arya – UGC + AI Video Ad Suite (5 Hooks A/B Testing)',
+                    he: 'Arya – חבילת פרסומות Multi-Hook מלאה (5 גרסאות פתיח לבדיקות)'
+                },
+                categoryLabel: {
+                    en: 'Campaign Suites & Multi-Hooks',
+                    he: 'חבילות קמפיינים ו-Multi-Hooks'
+                },
+                description: {
+                    en: 'High-performing 30s UGC + AI performance ad pack. Features 5 distinct hook variations to test thumb-stop rates and conversion velocity across TikTok and Meta Ads.',
+                    he: 'חבילת פרסומות ביצועים מקיפה של 30 שניות המשלבת UGC ו-AI. כוללת 5 פתיחים שונים לבדיקת עצירת גלילה ויחסי المרה ברשתות.'
+                },
+                usedSkills: ['Multi-Hook Testing', 'UGC + AI Blend', 'Retention Pacing', 'Meta & TikTok Ads', '9:16 Vertical'],
+                turnaround: '4-6 business days',
+                clips: [
+                    { title: 'Hook 1 (Main Pattern Interrupt)', embedUrl: 'https://www.youtube.com/embed/TL8cPdKGneQ', videoId: 'TL8cPdKGneQ' },
+                    { title: 'Hook 2 (Pain Point Angle)', embedUrl: 'https://www.youtube.com/embed/d_6rUaPaAIo', videoId: 'd_6rUaPaAIo' },
+                    { title: 'Hook 3 (Feature Highlight)', embedUrl: 'https://www.youtube.com/embed/QfzHF6p2488', videoId: 'QfzHF6p2488' },
+                    { title: 'Hook 4 (Social Proof)', embedUrl: 'https://www.youtube.com/embed/FdFZJnffbJI', videoId: 'FdFZJnffbJI' },
+                    { title: 'Hook 5 (Fast Action Cut)', embedUrl: 'https://www.youtube.com/embed/nYI5tv7-9X4', videoId: 'nYI5tv7-9X4' }
+                ]
+            },
+
+            // 4. ARYA Christmas
+            {
+                id: 'arya-christmas-pack',
+                category: 'suites',
+                badge: 'Holiday Special 🎄 • Seasonal Campaign',
+                title: {
+                    en: 'Arya – Christmas AI Video Ad Campaign',
+                    he: 'Arya – קמפיין חג מולד וסילבסטר מבוסס AI'
+                },
+                categoryLabel: {
+                    en: 'Campaign Suites & Multi-Hooks',
+                    he: 'חבילות קמפיינים ו-Multi-Hooks'
+                },
+                description: {
+                    en: 'Festive holiday AI commercial crafted for seasonal Q4 e-commerce surges on Meta & TikTok. Features rich AI-generated winter aesthetics and festive storytelling.',
+                    he: 'פרסומת חג מולד עונתית המיועדת להמרות שיא בעונת החגים של Q4 ברשתות החברתיות, עם עולמות חורפיים שנוצרו ב-AI.'
+                },
+                usedSkills: ['Seasonal Holiday Ad', 'Generative AI Visuals', 'Festive Sound Design', 'Fast Delivery', '9:16 Vertical'],
+                turnaround: '3-4 business days',
+                clips: [
+                    { title: 'Arya Christmas Holiday Special', embedUrl: 'https://www.youtube.com/embed/FeDuGi-A9yE', videoId: 'FeDuGi-A9yE' }
+                ]
+            },
+
+            // 5. MAËLYS Videos
+            {
+                id: 'maelys-reels',
+                category: 'social',
+                badge: 'Viral UGC • Beauty & Skincare',
+                title: {
+                    en: 'MAËLYS – B-TIGHT Viral UGC Reel Variations',
+                    he: 'MAËLYS – עריכת רילס ו-UGC ויראלי מרובה גרסאות'
+                },
+                categoryLabel: {
+                    en: 'Social Media, UGC & Interviews',
+                    he: 'סושיאל, UGC וראיונות'
+                },
+                description: {
+                    en: 'Transforming raw creator footage into fast-paced, high-retention TikTok & Instagram Reels with colorful animated captions and engaging beat cuts.',
+                    he: 'הפיכת חומרי גלם של יוצרות תוכן לסרטוני רילס וטיקטוק ממכרים עם כתוביות מונפשות וקצב עריכה מהיר.'
+                },
+                usedSkills: ['Fast UGC Pacing', 'Animated Captions', 'Trend Sound Design', 'Vertical 9:16'],
+                turnaround: '48 hours',
+                clips: [
+                    { title: 'B-TIGHT Reel Variation 1', embedUrl: 'https://www.youtube.com/embed/Yq5VsDqQ01M', videoId: 'Yq5VsDqQ01M' },
+                    { title: 'B-TIGHT Reel Variation 2', embedUrl: 'https://www.youtube.com/embed/3fOrydG8jjU', videoId: '3fOrydG8jjU' }
+                ]
+            },
+
+            // 6. Tiny Terra Tommy Package
+            {
+                id: 'tiny-terra-tommy-pack',
+                category: 'suites',
+                badge: 'Organic & Paid Meta • Package',
+                title: {
+                    en: '"Tiny Terra Tommy" Package – Organic & Paid Campaign',
+                    he: 'חבילת "Tiny Terra Tommy" – קמפיין תוכן אורגני וממומן'
+                },
+                categoryLabel: {
+                    en: 'Campaign Suites & Multi-Hooks',
+                    he: 'חבילות קמפיינים ו-Multi-Hooks'
+                },
+                description: {
+                    en: 'Organic and paid social media campaign package for "Tiny Terra Tommy". Features 5 distinct vertical reel variations engineered for Meta engagement and conversions.',
+                    he: 'חבילת קמפיין וידאו מלאה ל-Meta עבור "Tiny Terra Tommy". כוללת 5 גרסאות סרטונים אנכיים מותאמים למעורבות והמרות.'
+                },
+                usedSkills: ['Organic & Paid Meta Ads', 'Vertical 9:16 Reels', 'E-Commerce Social', 'Multi-Variation Pack'],
+                turnaround: '3-5 business days',
+                clips: [
+                    { title: '"Tiny Terra Tommy" - Variation 1', embedUrl: 'https://www.youtube.com/embed/_FuoAQGKjHU', videoId: '_FuoAQGKjHU' },
+                    { title: '"Tiny Terra Tommy" - Variation 2', embedUrl: 'https://www.youtube.com/embed/KplRvycDLmg', videoId: 'KplRvycDLmg' },
+                    { title: '"Tiny Terra Tommy" - Variation 3', embedUrl: 'https://www.youtube.com/embed/24SblK3viEw', videoId: '24SblK3viEw' },
+                    { title: '"Tiny Terra Tommy" - Variation 4', embedUrl: 'https://www.youtube.com/embed/TXbP0-W-Rrk', videoId: 'TXbP0-W-Rrk' },
+                    { title: '"Tiny Terra Tommy" - Variation 5', embedUrl: 'https://www.youtube.com/embed/O3kq33zvNj4', videoId: 'O3kq33zvNj4' }
+                ]
+            },
+
+            // 7. Apple Video
+            {
+                id: 'apple-ehs-charging-movie',
+                category: 'suites',
+                badge: 'Brand Commercial • Apple',
+                title: {
+                    en: 'Apple – EHS Charging Movie',
+                    he: 'Apple – סרטון מותג EHS Charging'
+                },
+                categoryLabel: {
+                    en: 'Campaign Suites & Multi-Hooks',
+                    he: 'חבילות קמפיינים ו-Multi-Hooks'
+                },
+                description: {
+                    en: 'Polished brand commercial for Apple EHS Charging. Engineered with sleek motion design, clean pacing, and high-impact visual storytelling.',
+                    he: 'סרטון תדמית ומותג יוקרתי עבור Apple EHS Charging, המשלב עריכה מוקפדת, מושן דיזיין מלוטש וקצב דינמי.'
+                },
+                usedSkills: ['Brand Commercial', 'Motion Design', 'Visual Storytelling', 'Sound Design'],
+                turnaround: '3-5 business days',
+                clips: [
+                    { title: 'Apple - EHS Charging Movie', embedUrl: 'https://www.youtube.com/embed/a_AVWQgIBM8', videoId: 'a_AVWQgIBM8' }
+                ]
+            },
+
+            // 8. Guesty Brand Suite
+            {
+                id: 'guesty-suite',
+                category: 'suites',
+                badge: 'Brand Suite • B2B & Cinematic Ads',
+                title: {
+                    en: 'Guesty – Multi-Angle Brand & Performance Commercial Suite',
+                    he: 'Guesty – חבילת פרסומות מותג וביצועים מרובת עולמות'
+                },
+                categoryLabel: {
+                    en: 'Campaign Suites & Multi-Hooks',
+                    he: 'חבילות קמפיינים ו-Multi-Hooks'
+                },
+                description: {
+                    en: 'Complete narrative & commercial campaign package. Includes film-noir storytelling, cinematic 16:9 branding, Wild West thematic parody, and holiday seasonal promos.',
+                    he: 'חבילת מותג וקמפיינים מקיפה: מפילם-נואר עלילתי, דרך פרסומת מותג 16:9 ב-Veo, מערבון קומי ועד פרסומות חגים.'
+                },
+                usedSkills: ['Veo 3 AI Video', 'Film-Noir Storytelling', 'Cinematic Sound Design', '16:9 & 9:16 Multi-Format'],
+                turnaround: '5-7 business days',
+                clips: [
+                    { title: 'The Murder of a Property (Film Noir)', embedUrl: 'https://www.youtube.com/embed/SlQ8GHwnm0o', videoId: 'SlQ8GHwnm0o' },
+                    { title: 'Happy Without Me (16:9 Brand Film)', embedUrl: 'https://www.youtube.com/embed/zbrwhRrf97U', videoId: 'zbrwhRrf97U' },
+                    { title: 'Wild West Thematic Ad', embedUrl: 'https://www.youtube.com/embed/G3hWN6M0QgU', videoId: 'G3hWN6M0QgU' },
+                    { title: 'Dynamic World Pricing Ad', embedUrl: 'https://www.youtube.com/embed/6dOCtrSHrY4', videoId: '6dOCtrSHrY4' },
+                    { title: "Santa's Holiday Promo", embedUrl: 'https://www.youtube.com/embed/x_1Cd9eGxMA', videoId: 'x_1Cd9eGxMA' }
+                ]
+            },
+
+            // 9. Guesty Organic Social
+            {
+                id: 'guesty-testimonial-story',
+                category: 'social',
+                badge: 'Organic Social • Brand Awareness',
+                title: {
+                    en: 'Guesty – Organic Social Brand Awareness Testimonial',
+                    he: 'Guesty – סרטון עדות וסיפור לקוח לאורגני ומיתוג'
+                },
+                categoryLabel: {
+                    en: 'Social Media, UGC & Interviews',
+                    he: 'סושיאל, UGC וראיונות'
+                },
+                description: {
+                    en: 'Organic social customer testimonial structured to build brand trust and authenticity. Combines honest storytelling with polished motion graphics and b-roll.',
+                    he: 'סרטון המלצת לקוח אותנטי המיועד לקמפיין מודעות מותג ואורגני, המשלב סיפור אמיתי עם גרפיקה וקאטים מוקפדים.'
+                },
+                usedSkills: ['Social Brand Awareness', 'Customer Testimonial Storytelling', 'Motion Graphics Overlay'],
+                turnaround: '3-4 business days',
+                clips: [
+                    { title: 'Guesty Customer Story', embedUrl: 'https://www.youtube.com/embed/qmcK2qzYX2o', videoId: 'qmcK2qzYX2o' },
+                    { title: 'Guesty Product Webinar Highlight', embedUrl: 'https://www.youtube.com/embed/pmWIPn5RZf0', videoId: 'pmWIPn5RZf0' }
+                ]
+            },
+
+            // 10. Coacher High Retention Content
+            {
+                id: 'coacher-series',
+                category: 'social',
+                badge: 'Personal Brand • Retention Editing',
+                title: {
+                    en: 'Coacher – High-Retention Social Content Series (3 Episodes)',
+                    he: 'Coacher – סדרת סרטוני מומחה וסושיאל עתירי צפיות (3 פרקים)'
+                },
+                categoryLabel: {
+                    en: 'Social Media, UGC & Interviews',
+                    he: 'סושיאל, UGC וראיונות'
+                },
+                description: {
+                    en: 'High-energy, value-packed vertical video editing for personal brands and coaches. Styled with kinetic captions, visual sound cues, and seamless pacing.',
+                    he: 'עריכה קצבית ומלוטשת למותגים אישיים ויוצרי תוכן עם כתוביות קינטיות, אפקטי סאונד מותאמים ורמת מעורבות גבוהה.'
+                },
+                usedSkills: ['Kinetic Captions', 'Hook Architecture', 'Visual B-Roll Integration', 'Sound Cues'],
+                turnaround: '48-72 hours',
+                clips: [
+                    { title: 'Coacher Episode 1', embedUrl: 'https://www.youtube.com/embed/mqGM6Pa_xnc', videoId: 'mqGM6Pa_xnc' },
+                    { title: 'Coacher Episode 2', embedUrl: 'https://www.youtube.com/embed/u71yh1NN_uE', videoId: 'u71yh1NN_uE' },
+                    { title: 'Coacher Episode 3', embedUrl: 'https://www.youtube.com/embed/xJgih8UczzY', videoId: 'xJgih8UczzY' }
+                ]
+            },
+
+            // 11. San Diego Luxury Video
+            {
+                id: 'san-diego-simulation',
+                category: 'ai',
+                badge: 'Photoreal 3D • Architecture Simulation',
+                title: {
+                    en: 'San Diego Luxury Residential Landscape & Architectural Simulation',
+                    he: 'הדמיה אדריכלית וסיור נוף יוקרתי – סאן דייגו'
+                },
+                categoryLabel: {
+                    en: 'AI Concepts & Simulations',
+                    he: 'הדמיות AI ועולמות קונספט'
+                },
+                description: {
+                    en: 'High-end photorealistic 3D fly-through simulation of modern architectural landscape design, natural daylight dynamics, realistic foliage materials, and luxury exterior spaces.',
+                    he: 'הדמיה תלת-ממדית ריאליסטית של תכנון נוף וארכיטקטורה יוקרתית בסאן דייגו, עם הדגשת תאורה טבעית, חומרים וסיור וירטואלי אלגנטי.'
+                },
+                usedSkills: ['3D Architectural Simulation', 'Virtual Fly-Through', 'Realistic Lighting & Textures', 'Concept Visualization'],
+                turnaround: '5-8 business days',
+                clips: [
+                    { title: 'San Diego Landscape Simulation Fly-Through', embedUrl: 'https://www.youtube.com/embed/AtN-2x3Df3s', videoId: 'AtN-2x3Df3s' }
+                ]
+            },
+
+            // 12. Big Brother
+            {
+                id: 'big-brother-interview',
+                category: 'social',
+                badge: 'Street Interview & Reality • Viral',
+                title: {
+                    en: 'Big Brother Interview (Icon) – Social Street Interview Cut',
+                    he: 'ראיון כוכב האח הגדול (Icon) – ראיון שטח ויראלי לסושיאל'
+                },
+                categoryLabel: {
+                    en: 'Social Media, UGC & Interviews',
+                    he: 'סושיאל, UGC וראיונות'
+                },
+                description: {
+                    en: 'Dynamic street interview editing for viral entertainment platforms. Emphasizes punchy comedic timing, rapid zoom cuts, dynamic captions, and sound effects.',
+                    he: 'עריכת ראיונות שטח ותוכן ריאליטי לעמודי בידור ויראליים. שילוב תזמון קומי חד, זומים מהירים, כתוביות ואפקטי סאונד.'
+                },
+                usedSkills: ['Reality Content Editing', 'Street Interviews', 'Dynamic Subtitles', 'Humor & Beat Timing'],
+                turnaround: '24-48 hours',
+                clips: [
+                    { title: 'Big Brother Street Interview Cut', embedUrl: 'https://www.youtube.com/embed/CvvOu1_qhxA', videoId: 'CvvOu1_qhxA' }
+                ]
+            },
+
+            // 13. Kino Eye
+            {
+                id: 'kino-eye-project',
+                category: 'ai',
+                badge: 'Next-Gen AI Cinema • Veo 3 & Sora',
+                title: {
+                    en: 'KinoEye | KinoScope – AI Infinite Zoom & Lens Concept',
+                    he: 'KinoEye | KinoScope – הדמיה קולנועית וזום אינסופי ב-AI'
+                },
+                categoryLabel: {
+                    en: 'AI Concepts & Simulations',
+                    he: 'הדמיות AI ועולמות קונספט'
+                },
+                description: {
+                    en: 'Experimental AI cinema concept utilizing custom prompt-engineered Midjourney/ChatGPT keyframes animated seamlessly in Veo 3 and Sora engine models.',
+                    he: 'פרויקט קונספט קולנועי המבוסס על יצירת פריימים ב-Midjourney והנפשתם ברזולוציה גבוהה במנועי Veo 3 ו-Sora ליצירת זום אופטי מהפנט.'
+                },
+                usedSkills: ['Veo 3 & Sora AI Animation', 'Midjourney Prompt Engineering', 'Cinematic Atmosphere', 'Visual Concept Art'],
+                turnaround: '3-5 business days',
+                clips: [
+                    { title: 'KinoEye AI Infinite Zoom Reveal', embedUrl: 'https://www.youtube.com/embed/PpUB_Ab1rkU', videoId: 'PpUB_Ab1rkU' }
+                ]
+            },
+
+            // 14. Ilai Baram
+            {
+                id: 'ice-bath-reel',
+                category: 'social',
+                badge: 'Wellness & Fitness • High Energy',
+                title: {
+                    en: 'Ilai Baram – Wim Hof Ice Bath Challenge Viral Reel',
+                    he: 'עילאי ברם – אתגר אמבטיית קרח (Wim Hof) ברילס ויראלי'
+                },
+                categoryLabel: {
+                    en: 'Social Media, UGC & Interviews',
+                    he: 'סושיאל, UGC וראיונות'
+                },
+                description: {
+                    en: 'Adrenaline-fueled short-form video edit documenting an extreme ice bath challenge. Features immersive ambient breathing audio and tension-building cuts.',
+                    he: 'עריכת רילס סוחפת ועתירת אנרגיה לאתגר אמבטיית קרח, עם עיצוב סאונד נשימות עמוק ובניית מתח ששומרת על הצופים.'
+                },
+                usedSkills: ['Tension Building', 'Audio Soundscape', 'Vertical Reel Pacing', 'Color Grade'],
+                turnaround: '24-48 hours',
+                clips: [
+                    { title: 'Wim Hof Ice Bath Cut', embedUrl: 'https://www.youtube.com/embed/Dofdwd6IJnU', videoId: 'Dofdwd6IJnU' }
+                ]
+            },
+
+            // 15. Saltiez Video
+            {
+                id: 'saltiez-opener',
+                category: 'motion',
+                badge: '10M+ Views • Channel Identity',
+                title: {
+                    en: 'Saltiez (Slab City) – Explosive Channel Identity & Opener',
+                    he: 'Saltiez – פתיח ומיתוג עוצמתי לערוץ תוכן עם מעל 10M צפיות'
+                },
+                categoryLabel: {
+                    en: 'Motion & Kinetic Design',
+                    he: 'אנימציה ו-Motion Design'
+                },
+                description: {
+                    en: 'High-energy YouTube channel brand opener for a platform with over 10M monthly views. Integrates kinetic typography, glitch effects, and precise musical beat-syncing.',
+                    he: 'פתיח דינמי ומיתוג ערוץ עם מעל 10 מיליון צפיות בחודש. שילוב טיפוגרפיה קינטית, גליצ\'ים וסנכרון מושלם לביט.'
+                },
+                usedSkills: ['Motion Graphics', 'Channel Branding', 'Kinetic Typography', 'Glitch & VFX'],
+                turnaround: '3-4 business days',
+                clips: [
+                    { title: 'Saltiez High-Impact Channel Opener', embedUrl: 'https://www.youtube.com/embed/sig0FGxzGno', videoId: 'sig0FGxzGno' }
+                ]
+            },
+
+            // 16. Stop & Smell the Roses
+            {
+                id: 'film-roses',
+                category: 'cinema',
+                badge: 'Official Festival Selection 🏆',
+                title: {
+                    en: '"Stop & Smell the Roses" – Narrative Short Film',
+                    he: '״Stop & Smell the Roses״ – סרט עלילתי קצר'
+                },
+                categoryLabel: {
+                    en: 'Cinematic & Narrative Films',
+                    he: 'סרטים עלילתיים וקולנוע'
+                },
+                description: {
+                    en: 'Directed & edited narrative short film. Officially selected for the prestigious Amarcort International Film Festival. Features rich dramatic pacing and color grading.',
+                    he: 'בימוי ועריכה לסרט עלילתי קצר שנבחר רשמית לפסטיבל הסרטים הבינלאומי Amarcort. עריכת נרטיב עמוקה, פסקול עוטף ותיקוני צבע קולנועיים.'
+                },
+                usedSkills: ['Film Directing & Editing', 'Dramatic Narrative Pacing', 'Cinematic Color Grading', 'Full Sound Design'],
+                turnaround: 'Custom scope',
+                clips: [
+                    { title: 'Stop & Smell the Roses (Full Short Film)', embedUrl: 'https://www.youtube.com/embed/P6IaIuYs4Bo', videoId: 'P6IaIuYs4Bo' }
+                ]
+            },
+
+            // 17. That Way
+            {
+                id: 'film-that-way',
+                category: 'cinema',
+                badge: 'Narrative Short Film',
+                title: {
+                    en: '"That Way" – Short Film Editing & Color Grade',
+                    he: '״That Way״ – עריכת סרט עלילתי קצר'
+                },
+                categoryLabel: {
+                    en: 'Cinematic & Narrative Films',
+                    he: 'סרטים עלילתיים וקולנוע'
+                },
+                description: {
+                    en: 'Independent short film editing and post-production. Crafted with meticulous emotional timing, nuanced color grading, and dialogue editing.',
+                    he: 'עריכה ופוסט-פרודקשן לסרט עלילתי עצמאי, עם דגש על דיאלוגים חדים, קצב רגשי מדויק ועיצוב צבע.'
+                },
+                usedSkills: ['Short Film Editing', 'Dialogue Assembly', 'Cinematic LUTs', 'Emotional Beats'],
+                turnaround: 'Custom scope',
+                clips: [
+                    { title: 'That Way (Short Film)', embedUrl: 'https://www.youtube.com/embed/DRgfS5t7BxU', videoId: 'DRgfS5t7BxU' }
+                ]
+            },
+
+            // 18. No Passage
+            {
+                id: 'film-no-passage',
+                category: 'cinema',
+                badge: 'Narrative Drama',
+                title: {
+                    en: '"No Passage" – Narrative Drama Post-Production',
+                    he: '״No Passage״ – עריכת דרמה עלילתית'
+                },
+                categoryLabel: {
+                    en: 'Cinematic & Narrative Films',
+                    he: 'סרטים עלילתיים וקולנוע'
+                },
+                description: {
+                    en: 'Dramatic narrative editing exploring intense human tension and suspense through deliberate pacing and atmospheric audio design.',
+                    he: 'עריכת דרמה עלילתית המייצרת מתח ואווירה באמצעות קצב מדוד, השהיות ועיצוב סאונד עמוק.'
+                },
+                usedSkills: ['Narrative Drama Editing', 'Suspense Pacing', 'Soundscape Design', 'Post Production'],
+                turnaround: 'Custom scope',
+                clips: [
+                    { title: 'No Passage (Narrative Drama)', embedUrl: 'https://www.youtube.com/embed/mWGj3j4-etI', videoId: 'mWGj3j4-etI' }
+                ]
+            }
+        ];
+
+        let portfolioData = [];
+        let selectedProjects = new Set();
+        let currentFilter = 'all';
+        let activeClipIndices = {};
+
+        function getI18nText(field) {
+            if (!field) return '';
+            if (typeof field === 'string') return field;
+            return field[currentLang] || field['en'] || '';
+        }
+
+        function getI18nArray(arr) {
+            if (!arr || !Array.isArray(arr)) return [];
+            return arr.map(item => getI18nText(item));
+        }
+
+        function loadPortfolioData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    portfolioData = JSON.parse(saved);
+                } catch(e) {
+                    portfolioData = initialPortfolioData;
+                }
+            } else {
+                portfolioData = initialPortfolioData;
+                savePortfolioData();
+            }
+        }
+
+        function savePortfolioData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(portfolioData));
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'he' : 'en';
+            applyLanguage();
+            renderPortfolio();
+            updateBriefUI();
+        }
+
+        function applyLanguage() {
+            const dict = i18n[currentLang] || i18n.en;
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'he' ? 'rtl' : 'ltr';
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = text;
+            };
+
+            setText('logo-title-prefix', dict.logoPrefix);
+            setText('logo-title-suffix', dict.logoSuffix);
+            setText('lang-btn-text', dict.langBtn);
+            setText('nav-add-btn', dict.navAdd);
+            setText('nav-brief-btn', dict.navBrief);
+            setText('hero-tag', dict.heroTag);
+            setText('hero-headline-1', dict.heroH1);
+            setText('hero-headline-2', dict.heroH2);
+            setText('hero-headline-3', dict.heroH3);
+            setText('hero-subtext', dict.heroSub);
+
+            document.querySelectorAll('[data-cat-label]').forEach(el => {
+                const key = el.getAttribute('data-cat-label');
+                if (key === 'all') el.innerText = dict.catAll;
+                if (key === 'suites') el.innerText = dict.catSuites;
+                if (key === 'social') el.innerText = dict.catSocial;
+                if (key === 'ai') el.innerText = dict.catAi;
+                if (key === 'motion') el.innerText = dict.catMotion;
+                if (key === 'cinema') el.innerText = dict.catCinema;
+            });
+
+            setText('drawer-title', dict.drawerTitle);
+            setText('drawer-subtitle', dict.drawerSubtitle);
+            setText('drawer-selected-label', `${dict.drawerSelectedLabel} (${selectedProjects.size})`);
+            setText('drawer-clear-btn', dict.drawerClear);
+            setText('drawer-form-heading', dict.drawerFormHeading);
+            setText('drawer-label-name', dict.drawerName);
+            setText('drawer-label-phone', dict.drawerPhone);
+            setText('drawer-label-format', dict.drawerFormat);
+            setText('drawer-label-urgency', dict.drawerUrgency);
+            setText('drawer-label-notes', dict.drawerNotes);
+            setText('drawer-send-btn', dict.drawerSend);
+            setText('copy-btn-text', dict.drawerCopy);
+
+            setText('modal-add-title', dict.modalAddTitle);
+            setText('modal-add-desc', dict.modalAddDesc);
+            setText('form-submit-btn', dict.formSubmit);
+            setText('form-cancel-btn', dict.formCancel);
+
+            const tickerEl = document.getElementById('ticker-content');
+            if (tickerEl && Array.isArray(dict.ticker)) {
+                const itemsHtml = dict.ticker.map(t => `<span class="inline-flex items-center gap-2 mx-6"><span class="w-2.5 h-2.5 bg-brand-yellow border border-black"></span>${t}</span>`).join('');
+                tickerEl.innerHTML = itemsHtml + itemsHtml;
+            }
+        }
+
+        function initApp() {
+            loadPortfolioData();
+            applyLanguage();
+            renderPortfolio();
+            lucide.createIcons();
+        }
+
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === cat) {
+                    btn.className = "cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-brand-yellow text-black border-2 border-black shadow-ref-purple flex items-center gap-2 whitespace-nowrap";
+                } else {
+                    btn.className = "cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap";
+                }
+            });
+            renderPortfolio();
+        }
+
+        function switchCardClip(projectId, delta, event) {
+            if (event) event.stopPropagation();
+            const project = portfolioData.find(p => p.id === projectId);
+            if (!project || !project.clips || project.clips.length <= 1) return;
+
+            const currentIndex = activeClipIndices[projectId] || 0;
+            const newIndex = (currentIndex + delta + project.clips.length) % project.clips.length;
+            activeClipIndices[projectId] = newIndex;
+            renderPortfolio();
+        }
+
+        function setCardClip(projectId, index, event) {
+            if (event) event.stopPropagation();
+            activeClipIndices[projectId] = index;
+            renderPortfolio();
+        }
+
+        function renderPortfolio() {
+            const grid = document.getElementById('portfolio-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = currentFilter === 'all' 
+                ? portfolioData 
+                : portfolioData.filter(p => p.category === currentFilter);
+
+            const dict = i18n[currentLang] || i18n.en;
+
+            filtered.forEach(project => {
+                const isSelected = selectedProjects.has(project.id);
+                const activeIndex = activeClipIndices[project.id] || 0;
+                const clips = project.clips || [];
+                const currentClip = clips[activeIndex] || clips[0] || {};
+                const hasMultipleClips = clips.length > 1;
+
+                const videoId = currentClip.videoId || (currentClip.embedUrl ? currentClip.embedUrl.split('/embed/')[1]?.split('?')[0] : '');
+                const thumbUrl = videoId 
+                    ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+                    : 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80';
+
+                const card = document.createElement('div');
+                card.className = `group bg-brand-card overflow-hidden border-[3px] border-black ${
+                    isSelected ? 'shadow-ref-lg-yellow ring-2 ring-brand-yellow' : 'shadow-ref-purple'
+                } hover:border-black transition-all duration-200 flex flex-col justify-between`;
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Thumbnail Frame -->
+                        <div class="relative h-52 overflow-hidden bg-black cursor-pointer border-b-[3px] border-black" onclick="openModal('${project.id}')">
+                            <img src="${thumbUrl}" alt="${getI18nText(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100">
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/50"></div>
+                            
+                            <!-- Play Button -->
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                <div class="w-12 h-12 bg-brand-yellow text-black border-2 border-black flex items-center justify-center shadow-ref-purple group-hover:scale-110 transition-transform">
+                                    <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                                </div>
+                            </div>
+
+                            <!-- Badges -->
+                            <div class="absolute top-3 right-3 left-3 flex items-center justify-between pointer-events-none">
+                                <span class="px-2.5 py-1 text-[10px] font-mono font-bold bg-black text-brand-yellow border-2 border-black shadow-[2px_2px_0px_#ffe600]">
+                                    ${project.badge || 'PRODUCER CUT'}
+                                </span>
+                                ${hasMultipleClips ? `
+                                    <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-brand-purple text-white border-2 border-black shadow-[2px_2px_0px_#000000]">
+                                        Clip ${activeIndex + 1}/${clips.length}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Carousel Controls -->
+                            ${hasMultipleClips ? `
+                                <div class="absolute inset-y-0 inset-x-2 flex items-center justify-between pointer-events-none">
+                                    <button onclick="switchCardClip('${project.id}', -1, event)" class="pointer-events-auto w-8 h-8 bg-black/90 hover:bg-brand-yellow hover:text-black text-white flex items-center justify-center border-2 border-brand-yellow transition-all">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="switchCardClip('${project.id}', 1, event)" class="pointer-events-auto w-8 h-8 bg-black/90 hover:bg-brand-yellow hover:text-black text-white flex items-center justify-center border-2 border-brand-yellow transition-all">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute bottom-2 left-0 right-0 flex items-center justify-center gap-1.5 pointer-events-none">
+                                    ${clips.map((c, i) => `
+                                        <button onclick="setCardClip('${project.id}', ${i}, event)" class="pointer-events-auto w-2 h-2 transition-all ${
+                                            i === activeIndex ? 'bg-brand-yellow w-4' : 'bg-white/40 hover:bg-white'
+                                        }"></button>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Info Content (Content Category Name in Green) -->
+                        <div class="p-5 font-mono">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-bold text-brand-green uppercase tracking-wider">${getI18nText(project.categoryLabel)}</span>
+                                <span class="text-[10px] text-brand-yellow flex items-center gap-1 font-bold">
+                                    <i data-lucide="clock" class="w-3 h-3 text-brand-yellow"></i>
+                                    ${project.turnaround || 'Fast Delivery'}
+                                </span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug group-hover:text-brand-yellow transition-colors font-sans">
+                                ${getI18nText(project.title)}
+                            </h3>
+                            <p class="text-xs text-gray-300 line-clamp-2 leading-relaxed mb-4 font-sans">
+                                ${getI18nText(project.description)}
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                ${getI18nArray(project.usedSkills).map(s => `
+                                    <span class="text-[10px] bg-black border border-brand-border px-2 py-0.5 text-gray-300">${s}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Balanced Brutalist Action Button -->
+                    <div class="p-5 pt-0">
+                        <button onclick="toggleSelectProject('${project.id}')" class="w-full py-3 px-4 font-mono font-black text-xs sm:text-sm flex items-center justify-center gap-2 ${
+                            isSelected 
+                                ? 'btn-reference-green' 
+                                : 'btn-reference-purple'
+                        }">
+                            <i data-lucide="${isSelected ? 'check' : 'mouse-pointer-click'}" class="w-4 h-4 ${isSelected ? 'text-black' : 'text-brand-yellow'}"></i>
+                            <span>${isSelected ? dict.badgeSelected : dict.badgeWantThis}</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function toggleSelectProject(id) {
+            if (selectedProjects.has(id)) {
+                selectedProjects.delete(id);
+                showToast(currentLang === 'he' ? 'הסגנון הוסר מהבריף' : 'Style removed from brief');
+            } else {
+                selectedProjects.add(id);
+                showToast(currentLang === 'he' ? '🎯 נוסף לבריף! כזה בדיוק תקבל' : '🎯 Added to brief! Style captured');
+            }
+            updateBriefUI();
+            renderPortfolio();
+        }
+
+        function updateBriefUI() {
+            const count = selectedProjects.size;
+            const badge = document.getElementById('brief-count-badge');
+            const countEl = document.getElementById('selected-count');
+            
+            if (count > 0) {
+                if (badge) {
+                    badge.innerText = count;
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                }
+            } else {
+                if (badge) {
+                    badge.classList.add('hidden');
+                    badge.classList.remove('flex');
+                }
+            }
+            if (countEl) countEl.innerText = count;
+
+            const list = document.getElementById('selected-items-list');
+            if (!list) return;
+            list.innerHTML = '';
+
+            const dict = i18n[currentLang] || i18n.en;
+
+            if (count === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-8 bg-black border-2 border-dashed border-gray-800 text-gray-400 font-mono">
+                        <i data-lucide="mouse-pointer-click" class="w-6 h-6 mx-auto mb-2 text-brand-yellow opacity-70"></i>
+                        <p class="text-xs">${dict.emptyBrief}</p>
+                    </div>
+                `;
+            } else {
+                selectedProjects.forEach(id => {
+                    const item = portfolioData.find(p => p.id === id);
+                    if (!item) return;
+
+                    const firstClip = (item.clips && item.clips[0]) || {};
+                    const videoId = firstClip.videoId || (firstClip.embedUrl ? firstClip.embedUrl.split('/embed/')[1]?.split('?')[0] : '');
+                    const thumbUrl = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=400&q=80';
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'flex items-center justify-between p-3 bg-black border-2 border-black gap-3 shadow-ref-yellow';
+                    itemDiv.innerHTML = `
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <img src="${thumbUrl}" class="w-12 h-10 object-cover flex-shrink-0 border-2 border-brand-yellow">
+                            <div class="truncate">
+                                <h4 class="text-xs font-bold text-white truncate font-sans">${getI18nText(item.title)}</h4>
+                                <span class="text-[10px] text-brand-green font-mono">${getI18nText(item.categoryLabel)}</span>
+                            </div>
+                        </div>
+                        <button onclick="toggleSelectProject('${item.id}')" class="text-gray-500 hover:text-red-400 p-1 flex-shrink-0">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    `;
+                    list.appendChild(itemDiv);
+                });
+            }
+            lucide.createIcons();
+        }
+
+        function clearSelected() {
+            selectedProjects.clear();
+            updateBriefUI();
+            renderPortfolio();
+            showToast(currentLang === 'he' ? 'כל הסגנונות נוקו' : 'All styles cleared');
+        }
+
+        function toggleDrawer() {
+            const drawer = document.getElementById('brief-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function openModal(id) {
+            const item = portfolioData.find(p => p.id === id);
+            if (!item) return;
+
+            const isSelected = selectedProjects.has(item.id);
+            const content = document.getElementById('modal-content');
+            const activeIndex = activeClipIndices[item.id] || 0;
+            const clips = item.clips || [];
+            const currentClip = clips[activeIndex] || clips[0] || {};
+            const dict = i18n[currentLang] || i18n.en;
+
+            content.innerHTML = `
+                <div class="relative w-full overflow-hidden mb-5 bg-black border-2 border-black shadow-ref-purple" style="aspect-ratio: 16/9;">
+                    <iframe src="${currentClip.embedUrl}?autoplay=1&rel=0" title="${getI18nText(item.title)}" class="absolute inset-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                ${clips.length > 1 ? `
+                    <div class="mb-4 font-mono">
+                        <label class="text-[11px] text-brand-yellow block mb-2 font-bold uppercase tracking-wider">
+                            ${currentLang === 'he' ? 'בחר קטע לצפייה בחבילה:' : 'Select Clip in this Campaign Suite:'}
+                        </label>
+                        <div class="flex flex-wrap gap-2">
+                            ${clips.map((c, i) => `
+                                <button onclick="activeClipIndices['${item.id}'] = ${i}; openModal('${item.id}');" class="px-3 py-1.5 text-xs font-mono transition-all ${
+                                    i === activeIndex 
+                                        ? 'bg-brand-yellow text-black font-black border-2 border-black shadow-ref-purple' 
+                                        : 'bg-black text-gray-300 border-2 border-gray-700 hover:border-brand-yellow'
+                                }">
+                                    ${c.title}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <div class="space-y-3 font-mono">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-brand-green font-bold">${getI18nText(item.categoryLabel)}</span>
+                        <span class="text-xs text-gray-400 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-yellow"></i>
+                            ${item.turnaround || 'Fast Delivery'}
+                        </span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white font-sans">${getI18nText(item.title)}</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed font-sans">${getI18nText(item.description)}</p>
+                    
+                    <div class="pt-3">
+                        <h4 class="text-xs font-bold text-brand-yellow uppercase tracking-wider mb-2">
+                            ${currentLang === 'he' ? 'מפרט וטכנולוגיות בשימוש:' : 'Tech & Creative Inclusions:'}
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${getI18nArray(item.usedSkills).map(d => `
+                                <div class="flex items-center gap-2 text-xs text-gray-200 bg-black p-2 border border-brand-border">
+                                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-green"></i>
+                                    ${d}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="pt-5 flex gap-3">
+                        <button onclick="toggleSelectProject('${item.id}'); closeModal();" class="w-full py-3.5 font-black text-sm font-mono flex items-center justify-center gap-2 ${
+                            isSelected 
+                                ? 'btn-reference-green' 
+                                : 'btn-reference-purple'
+                        }">
+                            <i data-lucide="${isSelected ? 'check' : 'mouse-pointer-click'}" class="w-4 h-4 ${isSelected ? 'text-black' : 'text-brand-yellow'}"></i>
+                            <span>${isSelected ? dict.badgeSelected : dict.badgeWantThis}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('project-modal').classList.remove('hidden');
+            document.getElementById('project-modal').classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            const content = document.getElementById('modal-content');
+            if (content) content.innerHTML = '';
+        }
+
+        function openAddVideoModal() {
+            document.getElementById('add-video-modal').classList.remove('hidden');
+            document.getElementById('add-video-modal').classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAddVideoModal() {
+            document.getElementById('add-video-modal').classList.add('hidden');
+            document.getElementById('add-video-modal').classList.remove('flex');
+            document.getElementById('add-video-form').reset();
+        }
+
+        function handleAddNewVideo(e) {
+            e.preventDefault();
+            const categorySelect = document.getElementById('new-video-category');
+            const categoryValue = categorySelect.value;
+            const categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+
+            const title = document.getElementById('new-video-title').value.trim();
+            const badge = document.getElementById('new-video-badge').value.trim() || 'NEW RELEASE';
+            const videoUrl = document.getElementById('new-video-url').value.trim();
+            const description = document.getElementById('new-video-description').value.trim() || 'Custom video production and creative design.';
+            const rawTags = document.getElementById('new-video-tags').value.trim();
+            
+            const usedSkills = rawTags ? rawTags.split(',').map(t => t.trim()).filter(Boolean) : ['Video Editing', 'Motion Graphics', 'Sound Design'];
+
+            let embedUrl = videoUrl;
+            let videoId = '';
+            if (videoUrl.includes('watch?v=')) {
+                videoId = videoUrl.split('watch?v=')[1].split('&')[0];
+                embedUrl = `https://www.youtube.com/embed/${videoId}`;
+            } else if (videoUrl.includes('youtu.be/')) {
+                videoId = videoUrl.split('youtu.be/')[1].split('?')[0];
+                embedUrl = `https://www.youtube.com/embed/${videoId}`;
+            }
+
+            const newProject = {
+                id: 'custom-' + Date.now(),
+                title: { en: title, he: title },
+                category: categoryValue,
+                categoryLabel: { en: categoryText, he: categoryText },
+                badge: badge,
+                description: { en: description, he: description },
+                usedSkills: usedSkills,
+                turnaround: 'Based on scope',
+                clips: [
+                    { title: title, embedUrl: embedUrl, videoId: videoId }
+                ]
+            };
+
+            portfolioData.unshift(newProject);
+            savePortfolioData();
+            closeAddVideoModal();
+            renderPortfolio();
+            showToast(currentLang === 'he' ? 'הסרטון נוסף לגלריה בהצלחה!' : 'Project successfully added to gallery!');
+        }
+
+        function generateBriefText() {
+            const name = document.getElementById('client-name').value || 'Not provided';
+            const phone = document.getElementById('client-phone').value || 'Not provided';
+            const format = document.getElementById('project-format').value;
+            const deadline = document.getElementById('project-deadline').value;
+            const notes = document.getElementById('client-notes').value || 'None';
+
+            const selectedTitles = Array.from(selectedProjects).map(id => {
+                const item = portfolioData.find(p => p.id === id);
+                return item ? `• *${getI18nText(item.title)}* [${getI18nText(item.categoryLabel)}]` : '';
+            }).filter(Boolean);
+
+            if (currentLang === 'he') {
+                return `היי אדם! מילאתי בריף באתר "כזה אני רוצה" ✨\n\n` +
+                       `👤 *שם לקוח/מותג:* ${name}\n` +
+                       `📞 *טלפון / וואטסאפ:* ${phone}\n` +
+                       `📐 *פורמט מבוקש:* ${format}\n` +
+                       `📅 *דחיפות יעד:* ${deadline}\n\n` +
+                       `🎯 *הסגנונות שבחרתי ("כזה אני רוצה"):*\n` +
+                       (selectedTitles.length ? selectedTitles.join('\n') : '• לא נבחרו סגנונות ספציפיים') + `\n\n` +
+                       `📝 *הערות ודגשים:* ${notes}`;
+            }
+
+            return `Hi Adam! I just built a production brief on "I WANT THIS" ✨\n\n` +
+                   `👤 *Client / Brand:* ${name}\n` +
+                   `📞 *Phone / WhatsApp:* ${phone}\n` +
+                   `📐 *Format & Deliverable:* ${format}\n` +
+                   `📅 *Target Timeline:* ${deadline}\n\n` +
+                   `🎯 *Selected Styles ("I WANT THIS"):*\n` +
+                   (selectedTitles.length ? selectedTitles.join('\n') : '• No specific styles tagged') + `\n\n` +
+                   `📝 *Project Notes & Footage:* ${notes}`;
+        }
+
+        function sendViaWhatsApp() {
+            if (selectedProjects.size === 0) {
+                showToast(currentLang === 'he' ? 'אנא בחרו לפחות סגנון אחד לפני שליחת הבריף' : 'Please select at least one style before submitting');
+                return;
+            }
+            const text = encodeURIComponent(generateBriefText());
+            window.open(`https://api.whatsapp.com/send?phone=972522377346&text=${text}`, '_blank');
+        }
+
+        function copyBriefText() {
+            const text = generateBriefText();
+            navigator.clipboard.writeText(text).then(() => {
+                const dict = i18n[currentLang] || i18n.en;
+                showToast(dict.copiedToast);
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.innerText = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 3000);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+    </script>
+</body>
+</html>
