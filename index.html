@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>I WANT THIS | Creative Video, Motion & AI Studio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -46,11 +46,15 @@
         }
     </script>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             background-color: #08090d;
             color: #ffffff;
             font-family: 'Heebo', sans-serif;
             overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
         .bg-grid-cyber {
             background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
@@ -107,6 +111,11 @@
             box-shadow: 0px 0px 0px #a855f7;
         }
 
+        /* Touch & Overscroll Optimizations */
+        .custom-scrollbar {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -116,7 +125,9 @@
         }
         .custom-scrollbar::-webkit-scrollbar-thumb {
             background: #a855f7;
+            border-radius: 3px;
         }
+
         @keyframes tickerLoop {
             0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
@@ -134,114 +145,114 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-brand-yellow selection:text-black bg-grid-cyber">
 
     <!-- Top Studio Ticker -->
-    <div class="w-full bg-black border-b-2 border-black py-2 overflow-hidden font-mono text-xs font-bold text-gray-200">
+    <div class="w-full bg-black border-b-2 border-black py-1.5 sm:py-2 overflow-hidden font-mono text-[10px] sm:text-xs font-bold text-gray-200">
         <div class="ticker-track" id="ticker-content">
             <!-- Populated via JS -->
         </div>
     </div>
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-[#0c0e17]/90 backdrop-blur-md border-b-2 border-black px-4 lg:px-8 py-3.5 transition-all">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <header class="sticky top-0 z-40 bg-[#0c0e17]/95 backdrop-blur-md border-b-2 border-black px-3 sm:px-4 lg:px-8 py-2.5 sm:py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             
-            <!-- Brand Logo (Balanced Purple & Yellow Box with Arrow) -->
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 bg-brand-purple border-[3px] border-black shadow-ref-yellow flex items-center justify-center text-brand-yellow transition-transform hover:-translate-y-0.5">
-                    <i data-lucide="arrow-up-right" class="w-6 h-6 stroke-[3.5] text-brand-yellow"></i>
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 bg-brand-purple border-[3px] border-black shadow-ref-yellow flex items-center justify-center text-brand-yellow transition-transform hover:-translate-y-0.5">
+                    <i data-lucide="arrow-up-right" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[3.5] text-brand-yellow"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-none font-mono">
+                    <h1 class="text-base sm:text-xl lg:text-2xl font-black tracking-tight leading-none font-mono flex items-center">
                         <span id="logo-title-prefix" class="text-white">I WANT</span> 
-                        <span id="logo-title-suffix" class="text-black bg-brand-yellow px-1.5 py-0.5 border-2 border-black shadow-[2px_2px_0px_#00ff66] ml-1">THIS</span>
+                        <span id="logo-title-suffix" class="text-black bg-brand-yellow px-1.5 py-0.5 border-2 border-black shadow-[2px_2px_0px_#00ff66] ml-1 text-sm sm:text-lg">THIS</span>
                     </h1>
-                    <p class="text-[10px] text-gray-400 font-mono tracking-widest mt-1">ADAM DREISSINGER • STUDIO</p>
+                    <p class="text-[8px] sm:text-[10px] text-gray-400 font-mono tracking-widest mt-0.5 sm:mt-1 truncate">ADAM DREISSINGER • STUDIO</p>
                 </div>
             </div>
 
             <!-- Navbar Actions -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
                 <!-- Language Switcher -->
-                <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3.5 py-2 bg-black border-2 border-black text-xs font-mono font-bold text-brand-green shadow-[3px_3px_0px_#a855f7] hover:translate-x-0.5 hover:translate-y-0.5 transition-all">
+                <button onclick="toggleLanguage()" class="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-black border-2 border-black text-[11px] sm:text-xs font-mono font-bold text-brand-green shadow-[2px_2px_0px_#a855f7] sm:shadow-[3px_3px_0px_#a855f7] hover:translate-x-0.5 hover:translate-y-0.5 transition-all min-h-[38px]">
                     <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-green"></i>
                     <span id="lang-btn-text">עברית (HE)</span>
                 </button>
 
                 <!-- Add Project Button -->
-                <button onclick="openAddVideoModal()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 bg-black hover:bg-gray-900 border-2 border-black text-xs font-mono font-bold text-brand-yellow shadow-[3px_3px_0px_#00ff66] transition-all">
+                <button onclick="openAddVideoModal()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 bg-black hover:bg-gray-900 border-2 border-black text-xs font-mono font-bold text-brand-yellow shadow-[3px_3px_0px_#00ff66] transition-all min-h-[38px]">
                     <i data-lucide="plus-circle" class="w-4 h-4 text-brand-yellow"></i>
                     <span id="nav-add-btn">Add Project</span>
                 </button>
 
                 <!-- Selected Styles Drawer Trigger -->
-                <button onclick="toggleDrawer()" class="btn-reference-purple relative flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-mono font-black tracking-wide">
-                    <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-brand-yellow"></i>
+                <button onclick="toggleDrawer()" class="btn-reference-purple relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-mono font-black tracking-wide min-h-[38px]">
+                    <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-yellow"></i>
                     <span id="nav-brief-btn">Selected Styles</span>
-                    <span id="brief-count-badge" class="hidden w-5 h-5 bg-brand-yellow text-black text-xs font-black items-center justify-center border-2 border-black ml-1">0</span>
+                    <span id="brief-count-badge" class="hidden w-4 h-4 sm:w-5 sm:h-5 bg-brand-yellow text-black text-[10px] sm:text-xs font-black items-center justify-center border-2 border-black ml-0.5 sm:ml-1">0</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow max-w-7xl mx-auto px-4 lg:px-8 py-10 w-full">
+    <main class="flex-grow max-w-7xl mx-auto px-3 sm:px-4 lg:px-8 py-6 sm:py-10 w-full">
         
         <!-- Hero Section -->
-        <section class="text-center max-w-3xl mx-auto mb-10 pt-2">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-black border-2 border-black text-xs text-brand-green mb-5 shadow-ref-purple font-mono font-bold">
-                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-brand-yellow"></i>
-                <span id="hero-tag">Pick the video styles you want. Get a precise quote.</span>
+        <section class="text-center max-w-3xl mx-auto mb-6 sm:mb-10 pt-1 sm:pt-2 px-2">
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 bg-black border-2 border-black text-[11px] sm:text-xs text-brand-green mb-4 sm:mb-5 shadow-ref-purple font-mono font-bold max-w-full">
+                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-brand-yellow flex-shrink-0"></i>
+                <span id="hero-tag" class="truncate">Pick the video styles you want. Get a precise quote.</span>
             </div>
 
-            <h2 class="text-3xl md:text-5xl font-black mb-5 leading-tight tracking-tight">
-                <span id="hero-headline-1">Love a specific style?</span> <br>
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-black mb-4 sm:mb-5 leading-tight tracking-tight">
+                <span id="hero-headline-1">Love a specific style?</span> <br class="hidden sm:inline">
                 <span id="hero-headline-2">Just click</span> 
-                <span id="hero-headline-3" class="btn-reference-purple px-3 py-1 inline-block transform -rotate-1 text-2xl md:text-4xl shadow-ref-green">"I WANT THIS"</span>
+                <span id="hero-headline-3" class="btn-reference-purple px-2.5 sm:px-3 py-0.5 sm:py-1 inline-block transform -rotate-1 text-xl sm:text-3xl md:text-4xl shadow-ref-green mt-1 sm:mt-0">"I WANT THIS"</span>
             </h2>
 
-            <p id="hero-subtext" class="text-gray-300 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-sans">
+            <p id="hero-subtext" class="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-sans">
                 Explore commercial performance suites, viral TikTok hooks, cinematic narrative cuts, 3D simulations, and AI concept models. Click <strong>"🎯 I WANT THIS!"</strong> on any project to build your custom production brief.
             </p>
         </section>
 
         <!-- Category Navigation Tabs -->
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-4 mb-10 custom-scrollbar">
-            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-brand-yellow text-black border-2 border-black shadow-ref-purple flex items-center gap-2 whitespace-nowrap">
-                <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                <span data-cat-label="all">All Works (18)</span>
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 sm:pb-4 mb-8 sm:mb-10 custom-scrollbar snap-x">
+            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-brand-yellow text-black border-2 border-black shadow-ref-purple flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]">
+                <i data-lucide="layout-grid" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                <span data-cat-label="all">All Works (17)</span>
             </button>
-            <button onclick="filterCategory('suites')" data-cat="suites" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
-                <i data-lucide="layers" class="w-4 h-4 text-brand-purple"></i>
+            <button onclick="filterCategory('suites')" data-cat="suites" class="cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]">
+                <i data-lucide="layers" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-purple"></i>
                 <span data-cat-label="suites">Campaign Suites & Multi-Hooks</span>
             </button>
-            <button onclick="filterCategory('social')" data-cat="social" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
-                <i data-lucide="smartphone" class="w-4 h-4 text-brand-yellow"></i>
+            <button onclick="filterCategory('social')" data-cat="social" class="cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-yellow"></i>
                 <span data-cat-label="social">Social Media, UGC & Interviews</span>
             </button>
-            <button onclick="filterCategory('ai')" data-cat="ai" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
-                <i data-lucide="sparkles" class="w-4 h-4 text-brand-green"></i>
+            <button onclick="filterCategory('ai')" data-cat="ai" class="cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-green"></i>
                 <span data-cat-label="ai">AI Concepts & Simulations</span>
             </button>
-            <button onclick="filterCategory('motion')" data-cat="motion" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
-                <i data-lucide="activity" class="w-4 h-4 text-brand-yellow"></i>
+            <button onclick="filterCategory('motion')" data-cat="motion" class="cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]">
+                <i data-lucide="activity" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-yellow"></i>
                 <span data-cat-label="motion">Motion & Kinetic Design</span>
             </button>
-            <button onclick="filterCategory('cinema')" data-cat="cinema" class="cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap">
-                <i data-lucide="film" class="w-4 h-4 text-brand-purple"></i>
+            <button onclick="filterCategory('cinema')" data-cat="cinema" class="cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]">
+                <i data-lucide="film" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-purple"></i>
                 <span data-cat-label="cinema">Cinematic & Narrative Films</span>
             </button>
         </div>
 
         <!-- Portfolio Grid Container -->
-        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t-2 border-black bg-black py-8 px-4 mt-16 font-mono">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+    <footer class="border-t-2 border-black bg-black py-6 sm:py-8 px-4 mt-12 sm:mt-16 font-mono">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs text-gray-400 text-center sm:text-left">
             <div>
                 © 2026 <span class="text-brand-yellow font-bold">I WANT THIS</span> • Adam Dreissinger Creative Studio
             </div>
-            <div class="flex items-center gap-6">
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
                 <a href="mailto:adamdreissinger1245@gmail.com" class="hover:text-brand-yellow transition-colors">adamdreissinger1245@gmail.com</a>
                 <a href="tel:+972522377346" class="hover:text-brand-yellow transition-colors">+972 52-237-7346</a>
                 <a href="https://www.linkedin.com/in/adam-dreissinger/" target="_blank" rel="noopener noreferrer" class="text-brand-purple hover:underline">LinkedIn ↗</a>
@@ -250,9 +261,9 @@
     </footer>
 
     <!-- Video Preview Modal -->
-    <div id="project-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="bg-[#0f1118] border-[3px] border-black shadow-ref-lg-yellow max-w-3xl w-full p-6 relative overflow-hidden">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 bg-black border-2 border-brand-yellow flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-black transition-all z-20">
+    <div id="project-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-[#0f1118] border-[3px] border-black shadow-ref-lg-yellow max-w-3xl w-full p-4 sm:p-6 relative overflow-hidden max-h-[92vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 bg-black border-2 border-brand-yellow flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-black transition-all z-20">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             <div id="modal-content"></div>
@@ -260,9 +271,9 @@
     </div>
 
     <!-- Add Video Modal -->
-    <div id="add-video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="bg-[#0f1118] border-[3px] border-black shadow-ref-lg-purple max-w-lg w-full p-6 relative overflow-hidden">
-            <button onclick="closeAddVideoModal()" class="absolute top-4 right-4 w-8 h-8 bg-black border-2 border-brand-yellow flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-black">
+    <div id="add-video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-[#0f1118] border-[3px] border-black shadow-ref-lg-purple max-w-lg w-full p-4 sm:p-6 relative overflow-hidden max-h-[92vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeAddVideoModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-8 h-8 bg-black border-2 border-brand-yellow flex items-center justify-center text-brand-yellow hover:bg-brand-yellow hover:text-black">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
             
@@ -271,18 +282,18 @@
                     <i data-lucide="upload" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 class="text-lg font-bold text-white font-mono" id="modal-add-title">Add New Project to Gallery</h3>
-                    <p class="text-xs text-gray-400 font-mono" id="modal-add-desc">Enter YouTube link or MP4 URL for cataloging</p>
+                    <h3 class="text-base sm:text-lg font-bold text-white font-mono" id="modal-add-title">Add New Project to Gallery</h3>
+                    <p class="text-[11px] sm:text-xs text-gray-400 font-mono" id="modal-add-desc">Enter YouTube link or MP4 URL for cataloging</p>
                 </div>
             </div>
 
-            <form id="add-video-form" onsubmit="handleAddNewVideo(event)" class="space-y-3.5 font-mono">
+            <form id="add-video-form" onsubmit="handleAddNewVideo(event)" class="space-y-3 sm:space-y-3.5 font-mono">
                 <div>
                     <label class="text-xs text-gray-300 block mb-1" id="form-label-title">Project Title *</label>
-                    <input type="text" id="new-video-title" required placeholder="e.g. Brand Performance Commercial" class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                    <input type="text" id="new-video-title" required placeholder="e.g. Brand Performance Commercial" class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-yellow">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs text-gray-300 block mb-1" id="form-label-cat">Category *</label>
                         <select id="new-video-category" required class="w-full bg-black border-2 border-gray-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow">
@@ -301,24 +312,24 @@
 
                 <div>
                     <label class="text-xs text-gray-300 block mb-1" id="form-label-url">YouTube Embed or Video URL *</label>
-                    <input type="url" id="new-video-url" required placeholder="https://www.youtube.com/embed/... or https://..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                    <input type="url" id="new-video-url" required placeholder="https://www.youtube.com/embed/... or https://..." class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-yellow">
                 </div>
 
                 <div>
                     <label class="text-xs text-gray-300 block mb-1" id="form-label-desc">Description</label>
-                    <textarea id="new-video-description" rows="2" placeholder="Describe the creative approach and production tools..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow resize-none"></textarea>
+                    <textarea id="new-video-description" rows="2" placeholder="Describe the creative approach and production tools..." class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2 text-xs text-white focus:outline-none focus:border-brand-yellow resize-none"></textarea>
                 </div>
 
                 <div>
                     <label class="text-xs text-gray-300 block mb-1" id="form-label-skills">Skills & Specs (comma-separated)</label>
-                    <input type="text" id="new-video-tags" placeholder="e.g. Meta Ads, Motion Design, Sound Design" class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                    <input type="text" id="new-video-tags" placeholder="e.g. Meta Ads, Motion Design, Sound Design" class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2 text-xs text-white focus:outline-none focus:border-brand-yellow">
                 </div>
 
-                <div class="pt-3 flex gap-2">
-                    <button type="submit" class="btn-reference-purple flex-1 py-2.5 text-sm font-black" id="form-submit-btn">
+                <div class="pt-2 sm:pt-3 flex gap-2">
+                    <button type="submit" class="btn-reference-purple flex-1 py-2.5 text-xs sm:text-sm font-black min-h-[42px]" id="form-submit-btn">
                         Publish to Gallery
                     </button>
-                    <button type="button" onclick="closeAddVideoModal()" class="px-4 py-2.5 bg-black border-2 border-gray-700 text-gray-300 text-xs font-bold" id="form-cancel-btn">
+                    <button type="button" onclick="closeAddVideoModal()" class="px-3.5 sm:px-4 py-2.5 bg-black border-2 border-gray-700 text-gray-300 text-xs font-bold min-h-[42px]" id="form-cancel-btn">
                         Cancel
                     </button>
                 </div>
@@ -328,14 +339,14 @@
 
     <!-- Brief Drawer -->
     <div id="brief-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-[#0c0e17] border-l-[3px] border-black shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col font-mono">
-        <div class="p-5 bg-black border-b-2 border-black flex items-center justify-between">
+        <div class="p-4 sm:p-5 bg-black border-b-2 border-black flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 bg-brand-purple border-2 border-black flex items-center justify-center text-brand-yellow font-black shadow-[2px_2px_0px_#ffe600]">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 bg-brand-purple border-2 border-black flex items-center justify-center text-brand-yellow font-black shadow-[2px_2px_0px_#ffe600]">
                     <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-base text-white" id="drawer-title">Selected Styles & Project Brief</h3>
-                    <p class="text-xs text-gray-400" id="drawer-subtitle">Styles you've tagged for your project</p>
+                    <h3 class="font-bold text-sm sm:text-base text-white" id="drawer-title">Selected Styles & Project Brief</h3>
+                    <p class="text-[11px] sm:text-xs text-gray-400" id="drawer-subtitle">Styles you've tagged for your project</p>
                 </div>
             </div>
             <button onclick="toggleDrawer()" class="p-2 hover:bg-gray-800 text-gray-400 hover:text-white">
@@ -343,29 +354,29 @@
             </button>
         </div>
 
-        <div class="flex-grow overflow-y-auto p-5 space-y-6 custom-scrollbar">
+        <div class="flex-grow overflow-y-auto p-4 sm:p-5 space-y-5 sm:space-y-6 custom-scrollbar">
             <div>
-                <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center justify-between mb-2.5 sm:mb-3">
                     <label class="text-xs font-bold text-brand-yellow uppercase tracking-wider" id="drawer-selected-label">Selected Styles (<span id="selected-count">0</span>)</label>
                     <button onclick="clearSelected()" class="text-[11px] text-red-400 hover:underline" id="drawer-clear-btn">Clear All</button>
                 </div>
                 <div id="selected-items-list" class="space-y-2.5"></div>
             </div>
 
-            <div class="space-y-4 pt-4 border-t-2 border-gray-800">
+            <div class="space-y-3.5 sm:space-y-4 pt-4 border-t-2 border-gray-800">
                 <label class="text-xs font-bold text-brand-purple uppercase tracking-wider block" id="drawer-form-heading">Project Specs & Contact</label>
                 <div>
                     <label class="text-xs text-gray-400 block mb-1" id="drawer-label-name">Full Name / Brand *</label>
-                    <input type="text" id="client-name" placeholder="e.g. Maya Cohen / Brand X" class="w-full bg-black border-2 border-gray-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                    <input type="text" id="client-name" placeholder="e.g. Maya Cohen / Brand X" class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-yellow">
                 </div>
                 <div>
                     <label class="text-xs text-gray-400 block mb-1" id="drawer-label-phone">Phone / WhatsApp *</label>
-                    <input type="tel" id="client-phone" placeholder="050-0000000 / +972..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-brand-yellow">
+                    <input type="tel" id="client-phone" placeholder="050-0000000 / +972..." class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-yellow">
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="text-xs text-gray-400 block mb-1" id="drawer-label-format">Format & Deliverable</label>
-                        <select id="project-format" class="w-full bg-black border-2 border-gray-700 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                        <select id="project-format" class="w-full bg-black border-2 border-gray-700 px-2.5 py-2 sm:px-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-brand-yellow">
                             <option value="Multi-Hook Campaign Pack (Master + 5-10 Variations)">Multi-Hook Campaign Pack</option>
                             <option value="Reels / TikTok (9:16 Vertical)">Reels / TikTok (9:16)</option>
                             <option value="YouTube / Brand Film (16:9 Landscape)">YouTube / Brand Film (16:9)</option>
@@ -375,7 +386,7 @@
                     </div>
                     <div>
                         <label class="text-xs text-gray-400 block mb-1" id="drawer-label-urgency">Timeline & Delivery</label>
-                        <select id="project-deadline" class="w-full bg-black border-2 border-gray-700 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-brand-yellow">
+                        <select id="project-deadline" class="w-full bg-black border-2 border-gray-700 px-2.5 py-2 sm:px-3 sm:py-2.5 text-xs text-white focus:outline-none focus:border-brand-yellow">
                             <option value="Standard (1-2 weeks)">Standard (1-2 weeks)</option>
                             <option value="Rush (48-72 hours)">Rush (48-72 hours)</option>
                             <option value="Flexible / Future production">Flexible / Future production</option>
@@ -384,17 +395,17 @@
                 </div>
                 <div>
                     <label class="text-xs text-gray-400 block mb-1" id="drawer-label-notes">Additional Notes / Footage Links</label>
-                    <textarea id="client-notes" rows="3" placeholder="Tell us about the project goals, raw footage, target audience, sound..." class="w-full bg-black border-2 border-gray-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-brand-yellow resize-none"></textarea>
+                    <textarea id="client-notes" rows="3" placeholder="Tell us about the project goals, raw footage, target audience, sound..." class="w-full bg-black border-2 border-gray-700 px-3 py-2 sm:px-3.5 sm:py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-brand-yellow resize-none"></textarea>
                 </div>
             </div>
         </div>
 
-        <div class="p-5 bg-black border-t-2 border-black space-y-2.5">
-            <button onclick="sendViaWhatsApp()" class="btn-reference-yellow w-full py-3 text-sm font-black flex items-center justify-center gap-2" id="drawer-send-btn">
+        <div class="p-4 sm:p-5 bg-black border-t-2 border-black space-y-2.5">
+            <button onclick="sendViaWhatsApp()" class="btn-reference-yellow w-full py-2.5 sm:py-3 text-xs sm:text-sm font-black flex items-center justify-center gap-2 min-h-[44px]" id="drawer-send-btn">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Send Brief via WhatsApp</span>
             </button>
-            <button onclick="copyBriefText()" class="w-full py-2.5 bg-black hover:bg-gray-900 text-gray-300 text-xs font-bold flex items-center justify-center gap-2 transition-all border-2 border-gray-700" id="drawer-copy-btn">
+            <button onclick="copyBriefText()" class="w-full py-2 sm:py-2.5 bg-black hover:bg-gray-900 text-gray-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-2 transition-all border-2 border-gray-700 min-h-[40px]" id="drawer-copy-btn">
                 <i data-lucide="copy" class="w-3.5 h-3.5 text-brand-yellow"></i>
                 <span id="copy-btn-text">Copy Brief Summary to Clipboard</span>
             </button>
@@ -402,14 +413,14 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-black border-2 border-brand-yellow px-5 py-3 text-brand-yellow text-xs font-mono font-bold shadow-ref-purple transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
-        <i data-lucide="check-circle" class="w-4 h-4 text-brand-yellow"></i>
-        <span id="toast-message">Notification</span>
+    <div id="toast" class="fixed bottom-4 sm:bottom-5 left-1/2 transform -translate-x-1/2 z-50 bg-black border-2 border-brand-yellow px-4 sm:px-5 py-2.5 sm:py-3 text-brand-yellow text-xs font-mono font-bold shadow-ref-purple transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 max-w-[90vw] truncate">
+        <i data-lucide="check-circle" class="w-4 h-4 text-brand-yellow flex-shrink-0"></i>
+        <span id="toast-message" class="truncate">Notification</span>
     </div>
 
     <!-- Application Script -->
     <script>
-        const STORAGE_KEY = 'iwantthis_github_ready_v18';
+        const STORAGE_KEY = 'iwantthis_github_ready_v19';
         let currentLang = 'en';
 
         const i18n = {
@@ -424,7 +435,7 @@
                 heroH2: "Just click",
                 heroH3: '"I WANT THIS"',
                 heroSub: "Explore commercial performance suites, viral TikTok hooks, cinematic narrative cuts, 3D simulations, and AI concept models. Click \"🎯 I WANT THIS!\" on any project to build your custom production brief.",
-                catAll: "All Works (18)",
+                catAll: "All Works (17)",
                 catSuites: "Campaign Suites & Multi-Hooks",
                 catSocial: "Social Media, UGC & Interviews",
                 catAi: "AI Concepts & Simulations",
@@ -469,7 +480,7 @@
                 heroH2: "פשוט לוחצים",
                 heroH3: '״כזה אני רוצה״',
                 heroSub: "כל העבודות מחולקות לפי קטגוריות פשוטות וברורות: חבילות קמפיינים מרובות פתיחים (Hooks), סרטוני סושיאל ו-UGC ויראליים, אנימציה ו-Motion, הדמיות AI וסרטים עלילתיים. לחצו על ״🎯 כזה אני רוצה!״ בכל סרטון כדי לצרף אותו לבריף שלכם.",
-                catAll: "כל העבודות (18)",
+                catAll: "כל העבודות (17)",
                 catSuites: "חבילות קמפיינים ו-Multi-Hooks",
                 catSocial: "סושיאל, UGC וראיונות",
                 catAi: "הדמיות AI ועולמות קונספט",
@@ -573,7 +584,7 @@
                 },
                 description: {
                     en: 'High-performing 30s UGC + AI performance ad pack. Features 5 distinct hook variations to test thumb-stop rates and conversion velocity across TikTok and Meta Ads.',
-                    he: 'חבילת פרסומות ביצועים מקיפה של 30 שניות המשלבת UGC ו-AI. כוללת 5 פתיחים שונים לבדיקת עצירת גלילה ויחסי المרה ברשתות.'
+                    he: 'חבילת פרסומות ביצועים מקיפה של 30 שניות המשלבת UGC ו-AI. כוללת 5 פתיחים שונים לבדיקת עצירת גלילה ויחסי המרה ברשתות.'
                 },
                 usedSkills: ['Multi-Hook Testing', 'UGC + AI Blend', 'Retention Pacing', 'Meta & TikTok Ads', '9:16 Vertical'],
                 turnaround: '4-6 business days',
@@ -663,31 +674,7 @@
                 ]
             },
 
-            // 7. Apple Video
-            {
-                id: 'apple-ehs-charging-movie',
-                category: 'suites',
-                badge: 'Brand Commercial • Apple',
-                title: {
-                    en: 'Apple – EHS Charging Movie',
-                    he: 'Apple – סרטון מותג EHS Charging'
-                },
-                categoryLabel: {
-                    en: 'Campaign Suites & Multi-Hooks',
-                    he: 'חבילות קמפיינים ו-Multi-Hooks'
-                },
-                description: {
-                    en: 'Polished brand commercial for Apple EHS Charging. Engineered with sleek motion design, clean pacing, and high-impact visual storytelling.',
-                    he: 'סרטון תדמית ומותג יוקרתי עבור Apple EHS Charging, המשלב עריכה מוקפדת, מושן דיזיין מלוטש וקצב דינמי.'
-                },
-                usedSkills: ['Brand Commercial', 'Motion Design', 'Visual Storytelling', 'Sound Design'],
-                turnaround: '3-5 business days',
-                clips: [
-                    { title: 'Apple - EHS Charging Movie', embedUrl: 'https://www.youtube.com/embed/a_AVWQgIBM8', videoId: 'a_AVWQgIBM8' }
-                ]
-            },
-
-            // 8. Guesty Brand Suite
+            // 7. Guesty Brand Suite
             {
                 id: 'guesty-suite',
                 category: 'suites',
@@ -715,7 +702,7 @@
                 ]
             },
 
-            // 9. Guesty Organic Social
+            // 8. Guesty Organic Social
             {
                 id: 'guesty-testimonial-story',
                 category: 'social',
@@ -740,7 +727,7 @@
                 ]
             },
 
-            // 10. Coacher High Retention Content
+            // 9. Coacher High Retention Content
             {
                 id: 'coacher-series',
                 category: 'social',
@@ -766,7 +753,7 @@
                 ]
             },
 
-            // 11. San Diego Luxury Video
+            // 10. San Diego Luxury Video
             {
                 id: 'san-diego-simulation',
                 category: 'ai',
@@ -790,7 +777,7 @@
                 ]
             },
 
-            // 12. Big Brother
+            // 11. Big Brother
             {
                 id: 'big-brother-interview',
                 category: 'social',
@@ -814,7 +801,7 @@
                 ]
             },
 
-            // 13. Kino Eye
+            // 12. Kino Eye
             {
                 id: 'kino-eye-project',
                 category: 'ai',
@@ -838,7 +825,7 @@
                 ]
             },
 
-            // 14. Ilai Baram
+            // 13. Ilai Baram
             {
                 id: 'ice-bath-reel',
                 category: 'social',
@@ -862,7 +849,7 @@
                 ]
             },
 
-            // 15. Saltiez Video
+            // 14. Saltiez Video
             {
                 id: 'saltiez-opener',
                 category: 'motion',
@@ -886,7 +873,7 @@
                 ]
             },
 
-            // 16. Stop & Smell the Roses
+            // 15. Stop & Smell the Roses
             {
                 id: 'film-roses',
                 category: 'cinema',
@@ -910,7 +897,7 @@
                 ]
             },
 
-            // 17. That Way
+            // 16. That Way
             {
                 id: 'film-that-way',
                 category: 'cinema',
@@ -934,7 +921,7 @@
                 ]
             },
 
-            // 18. No Passage
+            // 17. No Passage
             {
                 id: 'film-no-passage',
                 category: 'cinema',
@@ -1051,7 +1038,7 @@
 
             const tickerEl = document.getElementById('ticker-content');
             if (tickerEl && Array.isArray(dict.ticker)) {
-                const itemsHtml = dict.ticker.map(t => `<span class="inline-flex items-center gap-2 mx-6"><span class="w-2.5 h-2.5 bg-brand-yellow border border-black"></span>${t}</span>`).join('');
+                const itemsHtml = dict.ticker.map(t => `<span class="inline-flex items-center gap-2 mx-4 sm:mx-6"><span class="w-2 h-2 bg-brand-yellow border border-black"></span>${t}</span>`).join('');
                 tickerEl.innerHTML = itemsHtml + itemsHtml;
             }
         }
@@ -1067,9 +1054,9 @@
             currentFilter = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.getAttribute('data-cat') === cat) {
-                    btn.className = "cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-brand-yellow text-black border-2 border-black shadow-ref-purple flex items-center gap-2 whitespace-nowrap";
+                    btn.className = "cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-brand-yellow text-black border-2 border-black shadow-ref-purple flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]";
                 } else {
-                    btn.className = "cat-btn px-4 py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-2 whitespace-nowrap";
+                    btn.className = "cat-btn snap-start px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-mono font-bold transition-all bg-black text-gray-300 border-2 border-black hover:border-brand-green hover:text-brand-green flex items-center gap-1.5 sm:gap-2 whitespace-nowrap min-h-[40px]";
                 }
             });
             renderPortfolio();
@@ -1122,38 +1109,38 @@
 
                 card.innerHTML = `
                     <div>
-                        <!-- Thumbnail Frame -->
-                        <div class="relative h-52 overflow-hidden bg-black cursor-pointer border-b-[3px] border-black" onclick="openModal('${project.id}')">
+                        <!-- Thumbnail Frame with Responsive Aspect Ratio -->
+                        <div class="relative w-full aspect-[16/9] overflow-hidden bg-black cursor-pointer border-b-[3px] border-black" onclick="openModal('${project.id}')">
                             <img src="${thumbUrl}" alt="${getI18nText(project.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100">
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-black/50"></div>
                             
                             <!-- Play Button -->
                             <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div class="w-12 h-12 bg-brand-yellow text-black border-2 border-black flex items-center justify-center shadow-ref-purple group-hover:scale-110 transition-transform">
-                                    <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                                <div class="w-10 h-10 sm:w-12 sm:h-12 bg-brand-yellow text-black border-2 border-black flex items-center justify-center shadow-ref-purple group-hover:scale-110 transition-transform">
+                                    <i data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5 fill-current ml-0.5"></i>
                                 </div>
                             </div>
 
                             <!-- Badges -->
-                            <div class="absolute top-3 right-3 left-3 flex items-center justify-between pointer-events-none">
-                                <span class="px-2.5 py-1 text-[10px] font-mono font-bold bg-black text-brand-yellow border-2 border-black shadow-[2px_2px_0px_#ffe600]">
+                            <div class="absolute top-2.5 right-2.5 left-2.5 sm:top-3 sm:right-3 sm:left-3 flex items-center justify-between pointer-events-none gap-2">
+                                <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold bg-black text-brand-yellow border-2 border-black shadow-[2px_2px_0px_#ffe600] truncate max-w-[80%]">
                                     ${project.badge || 'PRODUCER CUT'}
                                 </span>
                                 ${hasMultipleClips ? `
-                                    <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-brand-purple text-white border-2 border-black shadow-[2px_2px_0px_#000000]">
-                                        Clip ${activeIndex + 1}/${clips.length}
+                                    <span class="px-1.5 sm:px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold bg-brand-purple text-white border-2 border-black shadow-[2px_2px_0px_#000000] flex-shrink-0">
+                                        ${activeIndex + 1}/${clips.length}
                                     </span>
                                 ` : ''}
                             </div>
 
                             <!-- Carousel Controls -->
                             ${hasMultipleClips ? `
-                                <div class="absolute inset-y-0 inset-x-2 flex items-center justify-between pointer-events-none">
-                                    <button onclick="switchCardClip('${project.id}', -1, event)" class="pointer-events-auto w-8 h-8 bg-black/90 hover:bg-brand-yellow hover:text-black text-white flex items-center justify-center border-2 border-brand-yellow transition-all">
-                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                <div class="absolute inset-y-0 inset-x-1.5 sm:inset-x-2 flex items-center justify-between pointer-events-none">
+                                    <button onclick="switchCardClip('${project.id}', -1, event)" class="pointer-events-auto w-7 h-7 sm:w-8 sm:h-8 bg-black/90 hover:bg-brand-yellow hover:text-black text-white flex items-center justify-center border-2 border-brand-yellow transition-all">
+                                        <i data-lucide="chevron-left" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                                     </button>
-                                    <button onclick="switchCardClip('${project.id}', 1, event)" class="pointer-events-auto w-8 h-8 bg-black/90 hover:bg-brand-yellow hover:text-black text-white flex items-center justify-center border-2 border-brand-yellow transition-all">
-                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    <button onclick="switchCardClip('${project.id}', 1, event)" class="pointer-events-auto w-7 h-7 sm:w-8 sm:h-8 bg-black/90 hover:bg-brand-yellow hover:text-black text-white flex items-center justify-center border-2 border-brand-yellow transition-all">
+                                        <i data-lucide="chevron-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
                                     </button>
                                 </div>
                                 <div class="absolute bottom-2 left-0 right-0 flex items-center justify-center gap-1.5 pointer-events-none">
@@ -1166,39 +1153,39 @@
                             ` : ''}
                         </div>
 
-                        <!-- Info Content (Content Category Name in Green) -->
-                        <div class="p-5 font-mono">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <span class="text-[11px] font-bold text-brand-green uppercase tracking-wider">${getI18nText(project.categoryLabel)}</span>
-                                <span class="text-[10px] text-brand-yellow flex items-center gap-1 font-bold">
+                        <!-- Info Content -->
+                        <div class="p-4 sm:p-5 font-mono">
+                            <div class="flex items-center justify-between mb-1 sm:mb-1.5 gap-2">
+                                <span class="text-[10px] sm:text-[11px] font-bold text-brand-green uppercase tracking-wider truncate">${getI18nText(project.categoryLabel)}</span>
+                                <span class="text-[9px] sm:text-[10px] text-brand-yellow flex items-center gap-1 font-bold flex-shrink-0">
                                     <i data-lucide="clock" class="w-3 h-3 text-brand-yellow"></i>
                                     ${project.turnaround || 'Fast Delivery'}
                                 </span>
                             </div>
-                            <h3 class="text-base sm:text-lg font-bold text-white mb-2 leading-snug group-hover:text-brand-yellow transition-colors font-sans">
+                            <h3 class="text-sm sm:text-base lg:text-lg font-bold text-white mb-1.5 sm:mb-2 leading-snug group-hover:text-brand-yellow transition-colors font-sans">
                                 ${getI18nText(project.title)}
                             </h3>
-                            <p class="text-xs text-gray-300 line-clamp-2 leading-relaxed mb-4 font-sans">
+                            <p class="text-xs text-gray-300 line-clamp-2 leading-relaxed mb-3 sm:mb-4 font-sans">
                                 ${getI18nText(project.description)}
                             </p>
                             
-                            <div class="flex flex-wrap gap-1.5 mb-2">
+                            <div class="flex flex-wrap gap-1 sm:gap-1.5 mb-1.5">
                                 ${getI18nArray(project.usedSkills).map(s => `
-                                    <span class="text-[10px] bg-black border border-brand-border px-2 py-0.5 text-gray-300">${s}</span>
+                                    <span class="text-[9px] sm:text-[10px] bg-black border border-brand-border px-1.5 sm:px-2 py-0.5 text-gray-300">${s}</span>
                                 `).join('')}
                             </div>
                         </div>
                     </div>
 
                     <!-- Balanced Brutalist Action Button -->
-                    <div class="p-5 pt-0">
-                        <button onclick="toggleSelectProject('${project.id}')" class="w-full py-3 px-4 font-mono font-black text-xs sm:text-sm flex items-center justify-center gap-2 ${
+                    <div class="p-4 sm:p-5 pt-0">
+                        <button onclick="toggleSelectProject('${project.id}')" class="w-full py-2.5 sm:py-3 px-3 sm:px-4 font-mono font-black text-xs sm:text-sm flex items-center justify-center gap-2 min-h-[44px] ${
                             isSelected 
                                 ? 'btn-reference-green' 
                                 : 'btn-reference-purple'
                         }">
-                            <i data-lucide="${isSelected ? 'check' : 'mouse-pointer-click'}" class="w-4 h-4 ${isSelected ? 'text-black' : 'text-brand-yellow'}"></i>
-                            <span>${isSelected ? dict.badgeSelected : dict.badgeWantThis}</span>
+                            <i data-lucide="${isSelected ? 'check' : 'mouse-pointer-click'}" class="w-4 h-4 ${isSelected ? 'text-black' : 'text-brand-yellow'} flex-shrink-0"></i>
+                            <span class="truncate">${isSelected ? dict.badgeSelected : dict.badgeWantThis}</span>
                         </button>
                     </div>
                 `;
@@ -1247,7 +1234,7 @@
 
             if (count === 0) {
                 list.innerHTML = `
-                    <div class="text-center py-8 bg-black border-2 border-dashed border-gray-800 text-gray-400 font-mono">
+                    <div class="text-center py-6 sm:py-8 bg-black border-2 border-dashed border-gray-800 text-gray-400 font-mono p-4">
                         <i data-lucide="mouse-pointer-click" class="w-6 h-6 mx-auto mb-2 text-brand-yellow opacity-70"></i>
                         <p class="text-xs">${dict.emptyBrief}</p>
                     </div>
@@ -1262,16 +1249,16 @@
                     const thumbUrl = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=400&q=80';
 
                     const itemDiv = document.createElement('div');
-                    itemDiv.className = 'flex items-center justify-between p-3 bg-black border-2 border-black gap-3 shadow-ref-yellow';
+                    itemDiv.className = 'flex items-center justify-between p-2.5 sm:p-3 bg-black border-2 border-black gap-2.5 sm:gap-3 shadow-ref-yellow';
                     itemDiv.innerHTML = `
-                        <div class="flex items-center gap-3 overflow-hidden">
-                            <img src="${thumbUrl}" class="w-12 h-10 object-cover flex-shrink-0 border-2 border-brand-yellow">
+                        <div class="flex items-center gap-2.5 sm:gap-3 overflow-hidden">
+                            <img src="${thumbUrl}" class="w-10 h-8 sm:w-12 sm:h-10 object-cover flex-shrink-0 border-2 border-brand-yellow">
                             <div class="truncate">
                                 <h4 class="text-xs font-bold text-white truncate font-sans">${getI18nText(item.title)}</h4>
                                 <span class="text-[10px] text-brand-green font-mono">${getI18nText(item.categoryLabel)}</span>
                             </div>
                         </div>
-                        <button onclick="toggleSelectProject('${item.id}')" class="text-gray-500 hover:text-red-400 p-1 flex-shrink-0">
+                        <button onclick="toggleSelectProject('${item.id}')" class="text-gray-500 hover:text-red-400 p-1 flex-shrink-0 min-h-[36px]">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     `;
@@ -1306,18 +1293,18 @@
             const dict = i18n[currentLang] || i18n.en;
 
             content.innerHTML = `
-                <div class="relative w-full overflow-hidden mb-5 bg-black border-2 border-black shadow-ref-purple" style="aspect-ratio: 16/9;">
+                <div class="relative w-full overflow-hidden mb-4 sm:mb-5 bg-black border-2 border-black shadow-ref-purple aspect-video">
                     <iframe src="${currentClip.embedUrl}?autoplay=1&rel=0" title="${getI18nText(item.title)}" class="absolute inset-0 w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
 
                 ${clips.length > 1 ? `
                     <div class="mb-4 font-mono">
-                        <label class="text-[11px] text-brand-yellow block mb-2 font-bold uppercase tracking-wider">
+                        <label class="text-[10px] sm:text-[11px] text-brand-yellow block mb-2 font-bold uppercase tracking-wider">
                             ${currentLang === 'he' ? 'בחר קטע לצפייה בחבילה:' : 'Select Clip in this Campaign Suite:'}
                         </label>
-                        <div class="flex flex-wrap gap-2">
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2">
                             ${clips.map((c, i) => `
-                                <button onclick="activeClipIndices['${item.id}'] = ${i}; openModal('${item.id}');" class="px-3 py-1.5 text-xs font-mono transition-all ${
+                                <button onclick="activeClipIndices['${item.id}'] = ${i}; openModal('${item.id}');" class="px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-mono transition-all ${
                                     i === activeIndex 
                                         ? 'bg-brand-yellow text-black font-black border-2 border-black shadow-ref-purple' 
                                         : 'bg-black text-gray-300 border-2 border-gray-700 hover:border-brand-yellow'
@@ -1329,33 +1316,33 @@
                     </div>
                 ` : ''}
 
-                <div class="space-y-3 font-mono">
+                <div class="space-y-2.5 sm:space-y-3 font-mono">
                     <div class="flex items-center justify-between">
                         <span class="text-xs text-brand-green font-bold">${getI18nText(item.categoryLabel)}</span>
-                        <span class="text-xs text-gray-400 flex items-center gap-1">
+                        <span class="text-[11px] sm:text-xs text-gray-400 flex items-center gap-1">
                             <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-yellow"></i>
                             ${item.turnaround || 'Fast Delivery'}
                         </span>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-white font-sans">${getI18nText(item.title)}</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed font-sans">${getI18nText(item.description)}</p>
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-white font-sans">${getI18nText(item.title)}</h3>
+                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed font-sans">${getI18nText(item.description)}</p>
                     
-                    <div class="pt-3">
-                        <h4 class="text-xs font-bold text-brand-yellow uppercase tracking-wider mb-2">
+                    <div class="pt-2 sm:pt-3">
+                        <h4 class="text-[11px] sm:text-xs font-bold text-brand-yellow uppercase tracking-wider mb-2">
                             ${currentLang === 'he' ? 'מפרט וטכנולוגיות בשימוש:' : 'Tech & Creative Inclusions:'}
                         </h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
                             ${getI18nArray(item.usedSkills).map(d => `
                                 <div class="flex items-center gap-2 text-xs text-gray-200 bg-black p-2 border border-brand-border">
-                                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-green"></i>
-                                    ${d}
+                                    <i data-lucide="check-circle" class="w-3.5 h-3.5 text-brand-green flex-shrink-0"></i>
+                                    <span class="truncate">${d}</span>
                                 </div>
                             `).join('')}
                         </div>
                     </div>
 
-                    <div class="pt-5 flex gap-3">
-                        <button onclick="toggleSelectProject('${item.id}'); closeModal();" class="w-full py-3.5 font-black text-sm font-mono flex items-center justify-center gap-2 ${
+                    <div class="pt-3 sm:pt-5 flex gap-3">
+                        <button onclick="toggleSelectProject('${item.id}'); closeModal();" class="w-full py-3 sm:py-3.5 font-black text-xs sm:text-sm font-mono flex items-center justify-center gap-2 min-h-[44px] ${
                             isSelected 
                                 ? 'btn-reference-green' 
                                 : 'btn-reference-purple'
